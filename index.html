@@ -1740,6 +1740,10 @@
         .flag-icon { width: 100%; height: 100%; object-fit: cover; display: block; }
         .language-option[hidden], .language-section-title[hidden], .language-empty[hidden] { display: none !important; }
 
+
+        /* NTS ACCESS GUARD: giữ nguyên giao diện khi chưa đăng nhập. */
+        a[data-nts-protected-href][href="#nts-login-required"] { cursor: pointer; }
+
         /* --- TOAST GUARD --- */
         .source-guard-toast {
             position: fixed;
@@ -3146,19 +3150,19 @@
                     <svg class="icon"><use href="#icon-grid"></use></svg>
                     <span data-vi="Tiện ích" data-en="Utilities" data-zh="工具中心">Tiện ích</span>
                 </a>
-                <a href="game.html" class="dock-item">
+                <a href="#nts-login-required" data-nts-protected-href="game.html" class="dock-item">
                     <svg class="icon"><use href="#icon-gamepad"></use></svg>
                     <span data-vi="Trò chơi" data-en="Games" data-zh="游戏">Trò chơi</span>
                 </a>
-                <a href="totinh.html" class="dock-item">
+                <a href="#nts-login-required" data-nts-protected-href="totinh.html" class="dock-item">
                     <svg class="icon"><use href="#icon-heart"></use></svg>
                     <span data-vi="Tỏ tình" data-en="Confession" data-zh="表白">Tỏ tình</span>
                 </a>
-                <a href="chucmungsinhnhat.html" class="dock-item">
+                <a href="#nts-login-required" data-nts-protected-href="chucmungsinhnhat.html" class="dock-item">
                     <svg class="icon"><use href="#icon-gift"></use></svg>
                     <span data-vi="Sinh nhật" data-en="Birthday" data-zh="生日">Sinh nhật</span>
                 </a>
-                <a href="profile.html" class="dock-item">
+                <a href="#nts-login-required" data-nts-protected-href="profile.html" class="dock-item">
                     <svg class="icon"><use href="#icon-astronaut"></use></svg>
                     <span data-vi="Giới thiệu" data-en="Profile" data-zh="关于我">Giới thiệu</span>
                 </a>
@@ -3293,10 +3297,10 @@
         <div id="mobileNav" class="mobile-drawer">
             <a href="#top" class="dock-item active" data-nav="home"><svg class="icon"><use href="#icon-house"></use></svg><span data-vi="Trang chủ" data-en="Home" data-zh="首页">Trang chủ</span></a>
             <a href="#explore" class="dock-item" data-nav="utilities"><svg class="icon"><use href="#icon-grid"></use></svg><span data-vi="Tiện ích" data-en="Utilities" data-zh="工具中心">Tiện ích</span></a>
-            <a href="game.html" class="dock-item"><svg class="icon"><use href="#icon-gamepad"></use></svg><span data-vi="Trò chơi" data-en="Games" data-zh="游戏">Trò chơi</span></a>
-            <a href="totinh.html" class="dock-item"><svg class="icon"><use href="#icon-heart"></use></svg><span data-vi="Tỏ tình" data-en="Confession" data-zh="表白">Tỏ tình</span></a>
-            <a href="chucmungsinhnhat.html" class="dock-item"><svg class="icon"><use href="#icon-gift"></use></svg><span data-vi="Sinh nhật" data-en="Birthday" data-zh="生日">Sinh nhật</span></a>
-            <a href="profile.html" class="dock-item"><svg class="icon"><use href="#icon-astronaut"></use></svg><span data-vi="Giới thiệu" data-en="Profile" data-zh="关于我">Giới thiệu</span></a>
+            <a href="#nts-login-required" data-nts-protected-href="game.html" class="dock-item"><svg class="icon"><use href="#icon-gamepad"></use></svg><span data-vi="Trò chơi" data-en="Games" data-zh="游戏">Trò chơi</span></a>
+            <a href="#nts-login-required" data-nts-protected-href="totinh.html" class="dock-item"><svg class="icon"><use href="#icon-heart"></use></svg><span data-vi="Tỏ tình" data-en="Confession" data-zh="表白">Tỏ tình</span></a>
+            <a href="#nts-login-required" data-nts-protected-href="chucmungsinhnhat.html" class="dock-item"><svg class="icon"><use href="#icon-gift"></use></svg><span data-vi="Sinh nhật" data-en="Birthday" data-zh="生日">Sinh nhật</span></a>
+            <a href="#nts-login-required" data-nts-protected-href="profile.html" class="dock-item"><svg class="icon"><use href="#icon-astronaut"></use></svg><span data-vi="Giới thiệu" data-en="Profile" data-zh="关于我">Giới thiệu</span></a>
         </div>
     </header>
 
@@ -3634,7 +3638,7 @@
                     <svg class="icon text-base"><use href="#icon-grid"></use></svg>
                     <span data-vi="Khám Phá Kho Tiện Ích" data-en="Explore Utility Hub" data-zh="探索工具中心">Khám Phá Kho Tiện Ích</span>
                 </a>
-                <a href="profile.html" class="px-7 py-4 rounded-full font-sans font-bold text-xs sm:text-sm uppercase tracking-wider text-white bg-white/5 hover:bg-white/10 border border-white/15 hover:border-violet-400/50 backdrop-blur-xl hover:-translate-y-0.5 transition-all inline-flex items-center gap-3">
+                <a href="#nts-login-required" data-nts-protected-href="profile.html" class="px-7 py-4 rounded-full font-sans font-bold text-xs sm:text-sm uppercase tracking-wider text-white bg-white/5 hover:bg-white/10 border border-white/15 hover:border-violet-400/50 backdrop-blur-xl hover:-translate-y-0.5 transition-all inline-flex items-center gap-3">
                     <svg class="icon text-violet-400 text-base"><use href="#icon-astronaut"></use></svg>
                     <span data-vi="Giới Thiệu Tác Giả" data-en="Creator Profile" data-zh="作者简介">Giới Thiệu Tác Giả</span>
                 </a>
@@ -3687,7 +3691,7 @@
                         </p>
                     </div>
                     <div class="pt-4 border-t border-white/10 pop-layer-3">
-                        <a href="game.html" class="inline-flex items-center justify-between w-full text-teal-300 font-extrabold tracking-widest text-xs uppercase group-hover:text-white transition-colors">
+                        <a href="#nts-login-required" data-nts-protected-href="game.html" class="inline-flex items-center justify-between w-full text-teal-300 font-extrabold tracking-widest text-xs uppercase group-hover:text-white transition-colors">
                             <span data-vi="Khởi chạy game" data-en="Launch Game" data-zh="启动游戏">Khởi chạy game</span>
                             <svg class="icon text-sm transform group-hover:translate-x-1.5 transition-transform"><use href="#icon-terminal"></use></svg>
                         </a>
@@ -3709,7 +3713,7 @@
                         </p>
                     </div>
                     <div class="pt-4 border-t border-white/10 pop-layer-3">
-                        <a href="totinh.html" class="inline-flex items-center justify-between w-full text-rose-400 font-extrabold tracking-widest text-xs uppercase group-hover:text-white transition-colors">
+                        <a href="#nts-login-required" data-nts-protected-href="totinh.html" class="inline-flex items-center justify-between w-full text-rose-400 font-extrabold tracking-widest text-xs uppercase group-hover:text-white transition-colors">
                             <span data-vi="Gửi yêu thương" data-en="Send Love" data-zh="发送爱意">Gửi yêu thương</span>
                             <svg class="icon text-sm transform group-hover:translate-x-1.5 transition-transform"><use href="#icon-heart"></use></svg>
                         </a>
@@ -3731,7 +3735,7 @@
                         </p>
                     </div>
                     <div class="pt-4 border-t border-white/10 pop-layer-3">
-                        <a href="chucmungsinhnhat.html" class="inline-flex items-center justify-between w-full text-amber-400 font-extrabold tracking-widest text-xs uppercase group-hover:text-white transition-colors">
+                        <a href="#nts-login-required" data-nts-protected-href="chucmungsinhnhat.html" class="inline-flex items-center justify-between w-full text-amber-400 font-extrabold tracking-widest text-xs uppercase group-hover:text-white transition-colors">
                             <span data-vi="Tạo thiệp ngay" data-en="Create Card" data-zh="制作贺卡">Tạo thiệp ngay</span>
                             <svg class="icon text-sm transform group-hover:translate-x-1.5 transition-transform"><use href="#icon-wand"></use></svg>
                         </a>
@@ -3753,7 +3757,7 @@
                         </p>
                     </div>
                     <div class="pt-4 border-t border-white/10 pop-layer-3">
-                        <a href="giangsinh.html" class="inline-flex items-center justify-between w-full text-green-400 font-extrabold tracking-widest text-xs uppercase group-hover:text-white transition-colors">
+                        <a href="#nts-login-required" data-nts-protected-href="giangsinh.html" class="inline-flex items-center justify-between w-full text-green-400 font-extrabold tracking-widest text-xs uppercase group-hover:text-white transition-colors">
                             <span data-vi="Đón Giáng Sinh" data-en="Celebrate Christmas" data-zh="欢庆圣诞">Đón Giáng Sinh</span>
                             <svg class="icon text-sm transform group-hover:translate-x-1.5 transition-transform" aria-hidden="true"><use href="#icon-wand"></use></svg>
                         </a>
@@ -3775,7 +3779,7 @@
                         </p>
                     </div>
                     <div class="pt-4 border-t border-white/10 pop-layer-3">
-                        <a href="vutru.html" class="inline-flex items-center justify-between w-full text-violet-400 font-extrabold tracking-widest text-xs uppercase group-hover:text-white transition-colors">
+                        <a href="#nts-login-required" data-nts-protected-href="vutru.html" class="inline-flex items-center justify-between w-full text-violet-400 font-extrabold tracking-widest text-xs uppercase group-hover:text-white transition-colors">
                             <span data-vi="Khám phá ngay" data-en="Explore Now" data-zh="立即探索">Khám phá ngay</span>
                             <svg class="icon text-sm transform group-hover:translate-x-1.5 transition-transform"><use href="#icon-compass"></use></svg>
                         </a>
@@ -3797,7 +3801,7 @@
                         </p>
                     </div>
                     <div class="pt-4 border-t border-white/10 pop-layer-3">
-                        <a href="photobooth.html" class="inline-flex items-center justify-between w-full text-pink-400 font-extrabold tracking-widest text-xs uppercase group-hover:text-white transition-colors">
+                        <a href="#nts-login-required" data-nts-protected-href="photobooth.html" class="inline-flex items-center justify-between w-full text-pink-400 font-extrabold tracking-widest text-xs uppercase group-hover:text-white transition-colors">
                             <span data-vi="Chụp ngay" data-en="Snap Photo" data-zh="立即拍照">Chụp ngay</span>
                             <svg class="icon text-sm transform group-hover:translate-x-1.5 transition-transform"><use href="#icon-wand"></use></svg>
                         </a>
@@ -3819,7 +3823,7 @@
                         </p>
                     </div>
                     <div class="pt-4 border-t border-white/10 pop-layer-3">
-                        <a href="taomaqr.html" class="inline-flex items-center justify-between w-full text-emerald-400 font-extrabold tracking-widest text-xs uppercase group-hover:text-white transition-colors">
+                        <a href="#nts-login-required" data-nts-protected-href="taomaqr.html" class="inline-flex items-center justify-between w-full text-emerald-400 font-extrabold tracking-widest text-xs uppercase group-hover:text-white transition-colors">
                             <span data-vi="Tạo mã liền" data-en="Generate Now" data-zh="立即生成">Tạo mã liền</span>
                             <svg class="icon text-sm transform group-hover:translate-x-1.5 transition-transform"><use href="#icon-bolt"></use></svg>
                         </a>
@@ -3858,7 +3862,7 @@
 
                             <!-- Thanh hành động & Nút bấm -->
                             <div class="pt-5 border-t border-sky-400/15 flex flex-wrap items-center justify-between gap-4 pop-layer-3">
-                                <a href="beca.html" class="px-7 py-3.5 rounded-full bg-gradient-to-r from-sky-400 via-cyan-300 to-teal-300 text-slate-950 font-sans font-extrabold text-xs uppercase tracking-widest shadow-[0_0_30px_rgba(56,189,248,0.4)] hover:brightness-110 hover:-translate-y-0.5 transition-all inline-flex items-center gap-2.5 whitespace-nowrap">
+                                <a href="#nts-login-required" data-nts-protected-href="beca.html" class="px-7 py-3.5 rounded-full bg-gradient-to-r from-sky-400 via-cyan-300 to-teal-300 text-slate-950 font-sans font-extrabold text-xs uppercase tracking-widest shadow-[0_0_30px_rgba(56,189,248,0.4)] hover:brightness-110 hover:-translate-y-0.5 transition-all inline-flex items-center gap-2.5 whitespace-nowrap">
                                     <span data-vi="Thư giãn ngay" data-en="Relax Now" data-zh="立即放松">Thư giãn ngay</span>
                                     <svg class="icon text-base"><use href="#icon-compass"></use></svg>
                                 </a>
@@ -3966,7 +3970,7 @@
 
             <p class="text-slate-400 text-xs tracking-[0.22em] uppercase mb-3">
                 <span data-vi="Thiết kế & Phát triển bởi" data-en="Designed & Developed by" data-zh="设计与开发：">Thiết kế & Phát triển bởi</span>
-                <a href="profile.html" target="_blank" rel="noopener noreferrer" class="text-teal-300 hover:text-white font-extrabold ml-1.5">
+                <a href="#nts-login-required" data-nts-protected-href="profile.html" target="_blank" rel="noopener noreferrer" class="text-teal-300 hover:text-white font-extrabold ml-1.5">
                     Nguyễn Thanh Sang
                 </a>
             </p>
@@ -4368,7 +4372,7 @@ function makeAvatarURL(player){
               <div class="nts-game-manage-toolbar">
                 <label class="nts-game-manage-search-label" for="ntsGameAdminSearch"><span data-vi="Tìm game" data-en="Find game" data-zh="搜索游戏">Tìm game</span><input id="ntsGameAdminSearch" class="nts-admin-search" type="search" placeholder="Tìm tên game hoặc mã game..." autocomplete="off"></label>
                 <button id="ntsGameAdminRefresh" type="button" class="nts-profile-secondary" data-vi="↻ Làm mới nhãn" data-en="↻ Refresh labels" data-zh="↻ 刷新标签">↻ Làm mới nhãn</button>
-                <a href="game.html" target="_blank" rel="noopener" class="nts-profile-secondary nts-game-preview-link" data-vi="↗ Xem danh sách game" data-en="↗ View game catalog" data-zh="↗ 查看游戏列表">↗ Xem danh sách game</a>
+                <a href="#nts-login-required" data-nts-protected-href="game.html" target="_blank" rel="noopener" class="nts-profile-secondary nts-game-preview-link" data-vi="↗ Xem danh sách game" data-en="↗ View game catalog" data-zh="↗ 查看游戏列表">↗ Xem danh sách game</a>
               </div>
               <div class="nts-game-stats-strip" id="ntsGameAdminSummary" aria-live="polite"></div>
               <div class="nts-game-admin-rows" id="ntsGameAdminRows"></div>
@@ -5193,7 +5197,7 @@ function makeAvatarURL(player){
                                 </p>
                             </div>
                             <div class="pt-4 border-t border-white/10">
-                                <a href="beca.html" class="inline-flex items-center justify-between w-full text-sky-300 font-extrabold tracking-widest text-xs uppercase hover:text-white transition-colors">
+                                <a href="#nts-login-required" data-nts-protected-href="beca.html" class="inline-flex items-center justify-between w-full text-sky-300 font-extrabold tracking-widest text-xs uppercase hover:text-white transition-colors">
                                     <span data-vi="Thư giãn ngay" data-en="Relax Now" data-zh="立即放松">Thư giãn ngay</span>
                                     <svg class="icon text-sm"><use href="#icon-compass"></use></svg>
                                 </a>
@@ -9043,7 +9047,7 @@ function makeAvatarURL(player){
         window.addEventListener('storage', e => {
             if (e.key === USERS_KEY || e.key === DELETED_KEY ||
                 e.key === CLOUD_CREATION_KEY) reloadUserRegistry();
-            if (e.key === SESSION_KEY) {
+            if (e.key === SESSION_KEY || e.key === null) {
                 reloadUserRegistry();
             }
             if (e.key === PROFILE_KEY || e.key === OWNER_KEY || e.key === ROLE_KEY) {
@@ -9549,23 +9553,113 @@ function makeAvatarURL(player){
             deleteUser: deleteLocalUser
         });
 
+
+        /* ================= NTS ACCESS GUARD — dùng phiên đăng nhập hiện có =================
+           Chỉ là lớp kiểm tra giao diện phía trình duyệt. Các trang đích/API phải
+           có xác thực riêng trên máy chủ nếu cần bảo vệ truy cập trực tiếp. */
+        function initNavigationAccessGuard() {
+            const protectedDestinations = new Set([
+                'game.html', 'totinh.html', 'chucmungsinhnhat.html',
+                'giangsinh.html', 'vutru.html', 'photobooth.html', 'taomaqr.html',
+                'beca.html', 'profile.html'
+            ]);
+            const loginHash = '#nts-login-required';
+            const signedIn = () => Boolean(currentUser?.username);
+
+            function protectedHref(link) {
+                if (!link) return null;
+                const original = link.getAttribute('data-nts-protected-href');
+                if (protectedDestinations.has(original)) return original;
+                const href = link.getAttribute('href');
+                return protectedDestinations.has(href) ? href : null;
+            }
+            function syncLink(link) {
+                const destination = protectedHref(link);
+                if (!destination) return;
+                link.setAttribute('data-nts-protected-href', destination);
+                const nextHref = signedIn() ? destination : loginHash;
+                if (link.getAttribute('href') !== nextHref) link.setAttribute('href', nextHref);
+            }
+            function syncLinks(scope = document) {
+                if (scope instanceof Element && scope.matches('a')) syncLink(scope);
+                scope.querySelectorAll?.('a[href], a[data-nts-protected-href]').forEach(syncLink);
+            }
+            function syncAccess() {
+                syncLinks();
+            }
+            function notifyLoginRequired() {
+                if (signedIn()) return;
+                showToast(tr(
+                    'Bạn cần phải đăng nhập mới truy cập được!',
+                    'You must sign in to access this section!',
+                    '您必须先登录才能访问此功能！'
+                ), 'warning');
+            }
+            function guardNavigation(event) {
+                const target = event.target;
+                if (!(target instanceof Element)) return;
+                if (signedIn()) return;
+                const link = target.closest('a');
+                // Cho phep khach doi kieu hien thi va chon the de xoay carousel.
+                // Chi chan lien ket mo tien ich va the trong che do luoi nhu truoc.
+                const protectedControl = target.closest('#bentoGridContainer .holo-card');
+                if (!protectedHref(link) && !protectedControl) return;
+                event.preventDefault();
+                event.stopImmediatePropagation();
+                notifyLoginRequired();
+            }
+            // Capture trước các listener điều hướng/nhật ký. Chặn cả nhấp giữa,
+            // Ctrl/Cmd + click, thao tác bàn phím Enter và nhấn trên điện thoại.
+            window.addEventListener('click', guardNavigation, true);
+            window.addEventListener('auxclick', guardNavigation, true);
+            window.addEventListener('contextmenu', event => {
+                if (signedIn() || !(event.target instanceof Element)) return;
+                if (protectedHref(event.target.closest('a'))) event.preventDefault();
+            }, true);
+
+            function guardHash(notify = true) {
+                const hash = location.hash;
+                if (hash !== loginHash) return;
+                try { history.replaceState(history.state, '', '#top'); }
+                catch { location.hash = 'top'; }
+                window.scrollTo(0, 0);
+                if (signedIn() || !notify) return;
+                if (document.documentElement.dataset.ntsLoadingComplete === 'true') notifyLoginRequired();
+                else document.addEventListener('nts:loading-complete', notifyLoginRequired, { once: true });
+            }
+            window.addEventListener('hashchange', () => guardHash());
+            // Đồng bộ ngay khi đăng nhập, đăng ký, đăng xuất hoặc phiên bị thu hồi.
+            document.addEventListener('nts:auth-changed', syncAccess);
+            // Vòng xoay tạo bản sao thẻ, trang quản trị tạo thêm link động.
+            const observer = new MutationObserver(records => {
+                for (const record of records) {
+                    for (const node of record.addedNodes) {
+                        if (node instanceof Element) syncLinks(node);
+                    }
+                }
+            });
+            observer.observe(document.body, { childList: true, subtree: true });
+            // Kiểm tra lại khi trình duyệt khôi phục trang từ bộ nhớ Back/Forward.
+            window.addEventListener('pageshow', event => {
+                if (event.persisted) reloadUserRegistry();
+                syncAccess();
+                guardHash();
+            });
+            syncAccess();
+            guardHash();
+        }
+
         // Khởi tạo sau khi toàn bộ khóa dữ liệu và hàm hồ sơ đã được khai báo.
         loadStorage();
+        initNavigationAccessGuard();
         if (currentUser) window.NTSActivity?.record('site.visit');
         applyRememberOption();
         // Nếu tắt ghi nhớ ở phiên trước, bảo đảm thông tin đã lưu được xóa sạch
         // kể cả khi tab trước đóng quá nhanh lúc tác vụ IndexedDB chưa hoàn tất.
         if (!rememberCredentialsChecked()) forgetEncryptedCredentials();
         updateLocaleHints();
-        // Khách chưa đăng nhập sẽ thấy ngay hai tab Đăng nhập / Đăng ký sau loading.
-        const showAuthAfterLoading = () => {
-            if (!currentUser && dom.overlay.hidden) openAuth('login');
-        };
-        if (document.documentElement.dataset.ntsLoadingComplete === 'true') {
-            showAuthAfterLoading();
-        } else {
-            document.addEventListener('nts:loading-complete', showAuthAfterLoading, { once: true });
-        }
+        // Không tự mở đăng nhập khi vào trang chủ; khách tự chọn nút tài khoản.
+        // Khi bấm mục bị khóa, chỉ hiện thông báo tạm thời và không chuyển trang.
         // Đẩy dữ liệu họ tên đã tồn tại trên trình duyệt cũ, chỉ sau khi đọc
         // bản mới nhất từ kho chung để tránh ghi đè bản cập nhật mới hơn.
         (async () => {
