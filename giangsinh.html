@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>Giáng Sinh An Lành - Đêm Đông Huyền Ảo</title>
+    <title>Giáng Sinh An Lành </title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -83,21 +83,33 @@
             transform-origin: center;
         }
 
-        /* Thanh điều khiển kính mờ hợp nhất */
+        /* Thanh điều khiển kính băng trong suốt hòa cùng màu nền tuyết dưới đất */
         .glass-dock {
-            background: linear-gradient(180deg, rgba(15, 23, 42, 0.72), rgba(7, 13, 28, 0.84));
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border: 1px solid rgba(253, 230, 138, 0.2);
-            box-shadow: 0 12px 32px rgba(2, 6, 23, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+            background: linear-gradient(180deg, rgba(147, 197, 253, 0.24), rgba(96, 165, 250, 0.28));
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.36);
+            box-shadow: 0 6px 20px rgba(30, 58, 138, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.42);
+        }
+
+        /* Giữ nền tối dịu cho thông báo nổi trên bầu trời đêm */
+        .toast-glass {
+            background: linear-gradient(180deg, rgba(15, 23, 42, 0.75), rgba(7, 13, 28, 0.86));
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(253, 230, 138, 0.24);
+            box-shadow: 0 10px 28px rgba(2, 6, 23, 0.45);
         }
 
         .dock-btn {
-            transition: transform 0.18s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+            background-color: rgba(255, 255, 255, 0.18);
+            border-color: rgba(255, 255, 255, 0.34);
+            color: #0f172a;
+            transition: transform 0.18s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
         }
 
         .dock-btn:hover {
-            background-color: rgba(255, 255, 255, 0.11);
+            background-color: rgba(255, 255, 255, 0.34);
         }
 
         .dock-btn:active {
@@ -105,9 +117,10 @@
         }
 
         .dock-btn.active {
-            background: linear-gradient(135deg, rgba(251, 191, 36, 0.22), rgba(245, 158, 11, 0.14));
-            border-color: rgba(253, 224, 71, 0.45);
-            color: #fef08a;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.44), rgba(219, 234, 254, 0.38));
+            border-color: rgba(255, 255, 255, 0.68);
+            color: #0c2448;
+            box-shadow: 0 2px 8px rgba(30, 58, 138, 0.12);
         }
 
         /* Hỗ trợ tai thỏ / thanh điều hướng trên điện thoại xoay ngang */
@@ -158,6 +171,110 @@
             opacity: 1;
             transform: translate(-50%, 0);
         }
+
+        /* Giao diện cuộc gọi Ông Noel phong cách iOS */
+        #santaCallOverlay {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.35s ease;
+            background:
+                radial-gradient(circle at 50% 28%, rgba(185, 28, 28, 0.36) 0%, rgba(74, 38, 28, 0.55) 38%, rgba(18, 16, 20, 0.92) 85%),
+                linear-gradient(180deg, #2a1d19 0%, #1c1716 55%, #110f12 100%);
+            backdrop-filter: blur(28px);
+            -webkit-backdrop-filter: blur(28px);
+        }
+
+        #santaCallOverlay.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .call-avatar-ring {
+            position: relative;
+        }
+
+        .call-avatar-ring::before {
+            content: '';
+            position: absolute;
+            inset: -8px;
+            border-radius: 9999px;
+            border: 2px solid rgba(255, 255, 255, 0.32);
+            opacity: 0;
+            transform: scale(0.92);
+            transition: opacity 0.25s ease;
+        }
+
+        .call-avatar-ring.speaking::before {
+            animation: callPulse 1.4s ease-out infinite;
+        }
+
+        @keyframes callPulse {
+            0% { transform: scale(0.96); opacity: 0.7; }
+            100% { transform: scale(1.22); opacity: 0; }
+        }
+
+        .call-action-btn {
+            width: 64px;
+            height: 64px;
+            border-radius: 9999px;
+            border: 1.5px solid rgba(255, 255, 255, 0.52);
+            background: rgba(255, 255, 255, 0.08);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.16s ease, background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .call-action-btn:active {
+            transform: scale(0.92);
+        }
+
+        .call-action-btn.toggled {
+            background: #ffffff;
+            color: #111827;
+            border-color: #ffffff;
+        }
+
+        .call-hangup-btn {
+            width: 68px;
+            height: 68px;
+            border-radius: 9999px;
+            background: #ff3b30;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 26px rgba(255, 59, 48, 0.42);
+            transition: transform 0.16s ease, background-color 0.2s ease;
+        }
+
+        .call-hangup-btn:hover {
+            background: #ef4444;
+        }
+
+        .call-hangup-btn:active {
+            transform: scale(0.92);
+        }
+
+        @media screen and (max-height: 460px) and (orientation: landscape) {
+            #santaCallCard {
+                padding-top: 1rem;
+                padding-bottom: 1rem;
+            }
+            #santaCallAvatarWrap {
+                width: 82px;
+                height: 82px;
+            }
+            .call-action-btn {
+                width: 52px;
+                height: 52px;
+            }
+            .call-hangup-btn {
+                width: 56px;
+                height: 56px;
+            }
+        }
     </style>
 </head>
 <body class="relative w-full h-full overflow-hidden">
@@ -190,17 +307,27 @@
         <div class="glass-dock pointer-events-auto inline-flex items-center gap-1.5 p-1.5 rounded-full max-w-full">
             <!-- Nút ẩn/hiện thanh menu -->
             <button id="btnToggleDock" type="button" title="Thu gọn / Mở rộng menu"
-                class="dock-btn w-9 h-9 rounded-full border border-white/10 bg-white/5 flex items-center justify-center text-amber-200/90 shrink-0">
+                class="dock-btn w-9 h-9 rounded-full border flex items-center justify-center text-slate-800 shrink-0">
                 <svg id="dockToggleIcon" class="w-4 h-4 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <polyline points="15 18 9 12 15 6"></polyline>
                 </svg>
             </button>
 
             <div id="dockControls" class="flex items-center gap-1.5 overflow-hidden transition-all duration-300">
+                <!-- Nút quay lại index.html -->
+                <a id="btnBackHome" href="index.html" title="Quay lại trang chủ"
+                    class="dock-btn h-9 px-3 sm:px-3.5 rounded-full border flex items-center gap-1.5 text-xs sm:text-sm font-semibold whitespace-nowrap">
+                    <svg class="w-4 h-4 text-amber-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="19" y1="12" x2="5" y2="12"></line>
+                        <polyline points="12 19 5 12 12 5"></polyline>
+                    </svg>
+                    <span>Quay lại</span>
+                </a>
+
                 <!-- Nút đổi chế độ đèn -->
                 <button id="btnLights" type="button"
-                    class="dock-btn active h-9 px-3 sm:px-3.5 rounded-full border border-white/10 bg-white/5 flex items-center gap-1.5 text-xs sm:text-sm font-medium text-slate-100 whitespace-nowrap">
-                    <svg class="w-4 h-4 text-amber-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    class="dock-btn active h-9 px-3 sm:px-3.5 rounded-full border flex items-center gap-1.5 text-xs sm:text-sm font-semibold whitespace-nowrap">
+                    <svg class="w-4 h-4 text-amber-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M9 18h6"></path>
                         <path d="M10 22h4"></path>
                         <path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"></path>
@@ -210,8 +337,8 @@
 
                 <!-- Nút bật/tắt tuyết -->
                 <button id="btnSnow" type="button"
-                    class="dock-btn active h-9 px-3 sm:px-3.5 rounded-full border border-white/10 bg-white/5 flex items-center gap-1.5 text-xs sm:text-sm font-medium text-slate-100 whitespace-nowrap">
-                    <svg class="w-4 h-4 text-sky-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    class="dock-btn active h-9 px-3 sm:px-3.5 rounded-full border flex items-center gap-1.5 text-xs sm:text-sm font-semibold whitespace-nowrap">
+                    <svg class="w-4 h-4 text-sky-700 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                         <line x1="12" y1="2" x2="12" y2="22"></line>
                         <line x1="2" y1="12" x2="22" y2="12"></line>
                         <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line>
@@ -222,8 +349,8 @@
 
                 <!-- Nút gọi Ông Già Noel -->
                 <button id="btnSanta" type="button"
-                    class="dock-btn h-9 px-3 sm:px-3.5 rounded-full border border-white/10 bg-white/5 flex items-center gap-1.5 text-xs sm:text-sm font-medium text-slate-100 whitespace-nowrap">
-                    <svg class="w-4 h-4 text-rose-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    class="dock-btn h-9 px-3 sm:px-3.5 rounded-full border flex items-center gap-1.5 text-xs sm:text-sm font-semibold whitespace-nowrap">
+                    <svg class="w-4 h-4 text-rose-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"></path>
                     </svg>
                     <span>Ông Noel</span>
@@ -231,8 +358,8 @@
 
                 <!-- Nút bật/tắt nhạc Jingle Bells -->
                 <button id="btnMusic" type="button"
-                    class="dock-btn active h-9 px-3 sm:px-3.5 rounded-full border border-white/10 bg-white/5 flex items-center gap-1.5 text-xs sm:text-sm font-medium text-slate-100 whitespace-nowrap">
-                    <svg class="w-4 h-4 text-emerald-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    class="dock-btn active h-9 px-3 sm:px-3.5 rounded-full border flex items-center gap-1.5 text-xs sm:text-sm font-semibold whitespace-nowrap">
+                    <svg class="w-4 h-4 text-emerald-700 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M9 18V5l12-2v13"></path>
                         <circle cx="6" cy="18" r="3"></circle>
                         <circle cx="18" cy="16" r="3"></circle>
@@ -244,7 +371,7 @@
     </nav>
 
     <!-- Thông báo nổi (Toast) thay thế alert() -->
-    <div id="toastBox" class="toast-pill fixed top-4 left-1/2 z-30 px-4 py-2 rounded-full glass-dock text-xs sm:text-sm font-medium text-amber-100 whitespace-nowrap">
+    <div id="toastBox" class="toast-pill fixed top-4 left-1/2 z-30 px-4 py-2 rounded-full toast-glass text-xs sm:text-sm font-medium text-amber-100 whitespace-nowrap">
         ✨ Giáng Sinh An Lành!
     </div>
 
@@ -288,6 +415,120 @@
                         Đóng
                     </button>
                 </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Giao diện cuộc gọi Ông Noel (mô phỏng màn hình cuộc gọi điện thoại) -->
+    <div id="santaCallOverlay" class="fixed inset-0 z-40 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="santaCallName">
+        <!-- Hiệu ứng nền mờ ấm áp phía sau -->
+        <div class="pointer-events-none absolute inset-0 overflow-hidden">
+            <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-80 h-80 rounded-full bg-red-600/25 blur-[90px]"></div>
+            <div class="absolute bottom-1/4 left-1/2 -translate-x-1/2 w-72 h-72 rounded-full bg-amber-500/15 blur-[90px]"></div>
+        </div>
+
+        <div id="santaCallCard" class="relative z-10 w-full max-w-sm h-full max-h-[680px] flex flex-col items-center justify-between py-10 sm:py-14 px-5 text-center">
+            <!-- Phần trên: Avatar Ông Già Noel, Tên & Thời lượng cuộc gọi -->
+            <div class="flex flex-col items-center mt-2 sm:mt-6">
+                <div id="santaCallAvatarWrap" class="call-avatar-ring w-28 h-28 sm:w-32 sm:h-32 rounded-full overflow-hidden shadow-[0_12px_36px_rgba(0,0,0,0.45)] border-2 border-white/25 bg-gradient-to-b from-sky-200 via-sky-100 to-slate-200 flex items-center justify-center">
+                    <!-- Avatar SVG Ông Già Noel thân thiện -->
+                    <svg viewBox="0 0 120 120" class="w-full h-full" aria-label="Avatar Ông Noel">
+                        <defs>
+                            <radialGradient id="santaBg" cx="50%" cy="38%" r="65%">
+                                <stop offset="0%" stop-color="#e0f2fe"/>
+                                <stop offset="100%" stop-color="#93c5fd"/>
+                            </radialGradient>
+                            <linearGradient id="santaHatGrad" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#ef4444"/>
+                                <stop offset="100%" stop-color="#991b1b"/>
+                            </linearGradient>
+                            <linearGradient id="santaCoatGrad" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#dc2626"/>
+                                <stop offset="100%" stop-color="#991b1b"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="120" height="120" fill="url(#santaBg)"/>
+                        <!-- Tuyết nhẹ nền avatar -->
+                        <circle cx="22" cy="26" r="2.2" fill="#ffffff" opacity="0.8"/>
+                        <circle cx="98" cy="30" r="1.8" fill="#ffffff" opacity="0.75"/>
+                        <circle cx="16" cy="70" r="1.6" fill="#ffffff" opacity="0.7"/>
+                        <circle cx="104" cy="76" r="2.2" fill="#ffffff" opacity="0.8"/>
+                        <!-- Vai áo đỏ Ông Già Noel -->
+                        <path d="M16 120 C18 93, 36 84, 60 84 C84 84, 102 93, 104 120 Z" fill="url(#santaCoatGrad)"/>
+                        <path d="M46 86 L60 106 L74 86 Z" fill="#ffffff" opacity="0.92"/>
+                        <!-- Tai -->
+                        <circle cx="34" cy="60" r="6" fill="#fdba74"/>
+                        <circle cx="86" cy="60" r="6" fill="#fdba74"/>
+                        <!-- Khuôn mặt -->
+                        <circle cx="60" cy="58" r="25" fill="#fed7aa"/>
+                        <!-- Mũ Ông Già Noel -->
+                        <path d="M33 48 C36 22, 68 12, 92 31 C96 34, 98 40, 95 44 C84 36, 76 38, 84 48 Z" fill="url(#santaHatGrad)"/>
+                        <circle cx="96" cy="43" r="7" fill="#ffffff"/>
+                        <rect x="30" y="42" width="60" height="11" rx="5.5" fill="#ffffff"/>
+                        <!-- Lông mày trắng -->
+                        <path d="M43 53 Q49 49 55 53" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round" fill="none"/>
+                        <path d="M65 53 Q71 49 77 53" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round" fill="none"/>
+                        <!-- Mắt vui vẻ -->
+                        <circle cx="49" cy="59" r="2.8" fill="#1e293b"/>
+                        <circle cx="71" cy="59" r="2.8" fill="#1e293b"/>
+                        <circle cx="50" cy="58" r="0.9" fill="#ffffff"/>
+                        <circle cx="72" cy="58" r="0.9" fill="#ffffff"/>
+                        <!-- Kính tròn vàng -->
+                        <circle cx="49" cy="59" r="7" stroke="#f59e0b" stroke-width="1.6" fill="none"/>
+                        <circle cx="71" cy="59" r="7" stroke="#f59e0b" stroke-width="1.6" fill="none"/>
+                        <line x1="56" y1="59" x2="64" y2="59" stroke="#f59e0b" stroke-width="1.6"/>
+                        <!-- Má hồng & mũi tròn -->
+                        <circle cx="40" cy="66" r="4.5" fill="#fb7185" opacity="0.45"/>
+                        <circle cx="80" cy="66" r="4.5" fill="#fb7185" opacity="0.45"/>
+                        <circle cx="60" cy="65" r="4.2" fill="#f97316"/>
+                        <!-- Râu dài trắng mượt -->
+                        <path d="M34 64 C33 88, 45 104, 60 105 C75 104, 87 88, 86 64 C78 72, 70 71, 60 71 C50 71, 42 72, 34 64 Z" fill="#ffffff"/>
+                        <!-- Ria mép -->
+                        <path d="M60 70 C53 68, 45 71, 42 76 C49 77, 56 76, 60 73 C64 76, 71 77, 78 76 C75 71, 67 68, 60 70 Z" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.8"/>
+                        <!-- Nụ cười ấm áp -->
+                        <path d="M53 77 Q60 84 67 77" fill="#dc2626"/>
+                    </svg>
+                </div>
+
+                <h2 id="santaCallName" class="mt-4 text-2xl sm:text-[26px] font-medium tracking-tight text-white">
+                    Ông Noel
+                </h2>
+                <p id="santaCallStatus" class="mt-1 text-base sm:text-lg font-normal text-white/85 tabular-nums">
+                    Đang kết nối...
+                </p>
+
+                <!-- Dòng phụ đề hiển thị lời Ông Noel đang nói -->
+                <div id="santaCallSubtitle" class="mt-4 max-w-xs px-4 py-2 rounded-2xl bg-black/25 border border-white/10 text-xs sm:text-sm text-amber-100/95 leading-relaxed min-h-[2.75rem] flex items-center justify-center transition-opacity duration-300 opacity-0">
+                </div>
+            </div>
+
+            <!-- Hàng 3 nút điều khiển cuộc gọi phía dưới giống hệt giao diện mẫu -->
+            <div class="w-full max-w-[290px] flex items-center justify-between mb-2 sm:mb-4">
+                <!-- Nút Tắt Mic -->
+                <button id="btnCallMute" type="button" aria-label="Tắt tiếng micro" class="call-action-btn">
+                    <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="2" y1="2" x2="22" y2="22"></line>
+                        <path d="M18.89 13.23A7.12 7.12 0 0 0 19 12v-2"></path>
+                        <path d="M5 10v2a7 7 0 0 0 12 5"></path>
+                        <path d="M15 9.34V5a3 3 0 0 0-5.68-1.33"></path>
+                        <path d="M9 9v3a3 3 0 0 0 5.12 2.12"></path>
+                        <line x1="12" y1="19" x2="12" y2="22"></line>
+                    </svg>
+                </button>
+
+                <!-- Nút Cúp Máy Đỏ -->
+                <button id="btnCallHangup" type="button" aria-label="Kết thúc cuộc gọi" class="call-hangup-btn">
+                    <svg class="w-8 h-8" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M23.71 16.67C20.66 13.78 16.54 12 12 12S3.34 13.78.29 16.67c-.18.18-.29.43-.29.71s.11.53.29.71l2.48 2.48c.18.18.43.29.71.29.27 0 .52-.11.7-.28.79-.74 1.69-1.36 2.66-1.85.33-.16.56-.5.56-.9v-3.1c1.45-.48 3-.73 4.6-.73s3.15.25 4.6.72v3.1c0 .39.23.74.56.9.98.49 1.87 1.12 2.67 1.85.18.18.43.28.7.28.28 0 .53-.11.71-.29l2.48-2.48c.18-.18.29-.43.29-.71s-.12-.52-.3-.7z"/>
+                    </svg>
+                </button>
+
+                <!-- Nút Loa Ngoài -->
+                <button id="btnCallSpeaker" type="button" aria-label="Bật loa ngoài" class="call-action-btn">
+                    <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+                    </svg>
+                </button>
             </div>
         </div>
     </div>
@@ -3100,6 +3341,21 @@
         const btnCopyWish = document.getElementById('btnCopyWish');
         const btnCloseCard = document.getElementById('btnCloseCard');
         const btnCloseCardTop = document.getElementById('btnCloseCardTop');
+        const santaCallOverlay = document.getElementById('santaCallOverlay');
+        const santaCallAvatarWrap = document.getElementById('santaCallAvatarWrap');
+        const santaCallStatus = document.getElementById('santaCallStatus');
+        const santaCallSubtitle = document.getElementById('santaCallSubtitle');
+        const btnCallMute = document.getElementById('btnCallMute');
+        const btnCallHangup = document.getElementById('btnCallHangup');
+        const btnCallSpeaker = document.getElementById('btnCallSpeaker');
+
+        let santaCallActive = false;
+        let santaCallEnding = false;
+        let santaCallSpeakerOn = true;
+        let santaCallMuted = false;
+        let santaCallSeconds = 0;
+        let santaCallTimerId = null;
+        let santaCallTimeouts = [];
 
         let toastTimer = null;
         function showToast(msg) {
@@ -3226,7 +3482,7 @@
             }
             const step = () => {
                 if (!musicPlaying) return;
-                if (!isPageHidden && !isPortraitPhone) {
+                if (!isPageHidden && !isPortraitPhone && !santaCallActive) {
                     const [freq, dur] = jingleBellsNotes[melodyIdx];
                     playMusicBoxNote(freq, dur);
                     melodyIdx = (melodyIdx + 1) % jingleBellsNotes.length;
@@ -3262,7 +3518,7 @@
 
         function speakSantaGreeting() {
             try {
-                if (!('speechSynthesis' in window) || isPageHidden || isPortraitPhone) return;
+                if (!('speechSynthesis' in window) || isPageHidden || isPortraitPhone || santaCallActive) return;
                 if (window.speechSynthesis.speaking) return;
                 const utter = new SpeechSynthesisUtterance('Hô hô! Merry Christmas!');
                 utter.lang = 'en-US';
@@ -3275,7 +3531,7 @@
 
         function speakKrampusTired(force = false) {
             try {
-                if (!('speechSynthesis' in window) || isPageHidden || isPortraitPhone) return;
+                if (!('speechSynthesis' in window) || isPageHidden || isPortraitPhone || santaCallActive) return;
                 const now = performance.now();
                 if (!force && (now - lastKrampusSpeakTime < 4500 || window.speechSynthesis.speaking)) return;
                 lastKrampusSpeakTime = now;
@@ -3293,30 +3549,205 @@
             } catch (e) {}
         }
 
-        function unlockAudioOnce() {
+        /* =========================================================
+           11B. LOGIC CUỘC GỌI ÔNG NOEL (ĐỔ CHUÔNG -> NÓI CHUYỆN -> KẾT THÚC)
+           ========================================================= */
+        function playCallTone(freq1, freq2, duration, volume = 0.06) {
+            try {
+                const ac = ensureAudioCtx();
+                if (!ac || ac.state !== 'running') return;
+                const now = ac.currentTime;
+                const g = ac.createGain();
+                g.gain.setValueAtTime(0.0001, now);
+                g.gain.exponentialRampToValueAtTime(volume, now + 0.02);
+                g.gain.setValueAtTime(volume, now + Math.max(0.03, duration - 0.04));
+                g.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+                g.connect(ac.destination);
+
+                [freq1, freq2].forEach((f) => {
+                    if (!f) return;
+                    const osc = ac.createOscillator();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(f, now);
+                    osc.connect(g);
+                    osc.start(now);
+                    osc.stop(now + duration + 0.02);
+                });
+            } catch (e) {}
+        }
+
+        function formatCallTime(sec) {
+            const m = String(Math.floor(sec / 60)).padStart(2, '0');
+            const s = String(sec % 60).padStart(2, '0');
+            return `${m}:${s}`;
+        }
+
+        function clearSantaCallTimers() {
+            if (santaCallTimerId) {
+                clearInterval(santaCallTimerId);
+                santaCallTimerId = null;
+            }
+            for (let i = 0; i < santaCallTimeouts.length; i++) {
+                clearTimeout(santaCallTimeouts[i]);
+            }
+            santaCallTimeouts = [];
+        }
+
+        function scheduleCallTimeout(fn, ms) {
+            const id = setTimeout(fn, ms);
+            santaCallTimeouts.push(id);
+            return id;
+        }
+
+        const santaCallLines = [
+            { text: 'Hô hô hô! Ông Noel đây, chào bạn nhé!', fallbackMs: 3600 },
+            { text: 'Đêm nay ông đang cưỡi đàn tuần lộc đi phát quà Giáng Sinh khắp mọi nơi.', fallbackMs: 4400 },
+            { text: 'Chúc bạn và gia đình một mùa Giáng Sinh thật ấm áp, an lành và tràn ngập niềm vui nha! Hô hô hô!', fallbackMs: 5200 }
+        ];
+
+        function speakSantaCallLine(index) {
+            if (!santaCallActive || santaCallEnding) return;
+            if (index >= santaCallLines.length) {
+                endSantaCall();
+                return;
+            }
+
+            const line = santaCallLines[index];
+            santaCallSubtitle.textContent = `“${line.text}”`;
+            santaCallSubtitle.style.opacity = '1';
+            santaCallAvatarWrap.classList.add('speaking');
+
+            let advanced = false;
+            const goNext = () => {
+                if (advanced || !santaCallActive || santaCallEnding) return;
+                advanced = true;
+                santaCallAvatarWrap.classList.remove('speaking');
+                scheduleCallTimeout(() => speakSantaCallLine(index + 1), 450);
+            };
+
+            try {
+                if ('speechSynthesis' in window) {
+                    window.speechSynthesis.cancel();
+                    const utter = new SpeechSynthesisUtterance(line.text);
+                    const voice = cachedViVoice || selectVietnameseVoice();
+                    utter.lang = 'vi-VN';
+                    if (voice) utter.voice = voice;
+                    utter.pitch = 0.85;
+                    utter.rate = 0.96;
+                    utter.volume = santaCallSpeakerOn ? 0.98 : 0.35;
+                    utter.onend = goNext;
+                    utter.onerror = goNext;
+                    window.speechSynthesis.speak(utter);
+                    // Phòng trường hợp một số trình duyệt không kích hoạt onend
+                    scheduleCallTimeout(goNext, line.fallbackMs + 2800);
+                } else {
+                    scheduleCallTimeout(goNext, line.fallbackMs);
+                }
+            } catch (e) {
+                scheduleCallTimeout(goNext, line.fallbackMs);
+            }
+        }
+
+        function startSantaCall() {
+            if (santaCallActive) return;
             ensureAudioCtx();
             selectVietnameseVoice();
+
+            clearSantaCallTimers();
+            if ('speechSynthesis' in window) {
+                try { window.speechSynthesis.cancel(); } catch (e) {}
+            }
+
+            santaCallActive = true;
+            santaCallEnding = false;
+            santaCallSeconds = 0;
+            santaCallMuted = false;
+            santaCallSpeakerOn = true;
+
+            btnCallMute.classList.remove('toggled');
+            btnCallSpeaker.classList.add('toggled');
+            santaCallAvatarWrap.classList.remove('speaking');
+            santaCallStatus.classList.remove('text-rose-300');
+            santaCallStatus.classList.add('text-white/85');
+            santaCallStatus.textContent = 'Đang gọi...';
+            santaCallSubtitle.textContent = '';
+            santaCallSubtitle.style.opacity = '0';
+
+            santaCallOverlay.classList.add('open');
+
+            // Âm chuông đổ nhẹ khi kết nối cuộc gọi
+            playCallTone(440, 480, 0.7, 0.045);
+
+            // Sau 1.3 giây Ông Noel bắt máy, chạy bộ đếm giây và chào hỏi
+            scheduleCallTimeout(() => {
+                if (!santaCallActive || santaCallEnding) return;
+                playCallTone(660, 0, 0.12, 0.04);
+                santaCallStatus.textContent = formatCallTime(0);
+                santaCallTimerId = setInterval(() => {
+                    if (!santaCallActive || santaCallEnding) return;
+                    santaCallSeconds++;
+                    santaCallStatus.textContent = formatCallTime(santaCallSeconds);
+                }, 1000);
+                speakSantaCallLine(0);
+            }, 1300);
+        }
+
+        function endSantaCall() {
+            if (!santaCallActive || santaCallEnding) return;
+            santaCallEnding = true;
+            clearSantaCallTimers();
+            if ('speechSynthesis' in window) {
+                try { window.speechSynthesis.cancel(); } catch (e) {}
+            }
+
+            santaCallAvatarWrap.classList.remove('speaking');
+            santaCallStatus.classList.remove('text-white/85');
+            santaCallStatus.classList.add('text-rose-300');
+            santaCallStatus.textContent = 'Cuộc gọi đã kết thúc';
+            santaCallSubtitle.style.opacity = '0';
+
+            // Âm báo cúp máy 2 tiếng bíp nhẹ
+            playCallTone(480, 0, 0.14, 0.05);
+            scheduleCallTimeout(() => playCallTone(360, 0, 0.18, 0.045), 180);
+
+            // Giữ chữ "Cuộc gọi đã kết thúc" khoảng 1.5 giây rồi quay lại khung cảnh bình thường
+            scheduleCallTimeout(() => {
+                santaCallOverlay.classList.remove('open');
+                santaCallActive = false;
+                santaCallEnding = false;
+                triggerSantaPass(false);
+            }, 1500);
+        }
+
+        btnCallHangup.addEventListener('click', endSantaCall);
+        btnCallMute.addEventListener('click', () => {
+            santaCallMuted = !santaCallMuted;
+            btnCallMute.classList.toggle('toggled', santaCallMuted);
+        });
+        btnCallSpeaker.addEventListener('click', () => {
+            santaCallSpeakerOn = !santaCallSpeakerOn;
+            btnCallSpeaker.classList.toggle('toggled', santaCallSpeakerOn);
+        });
+
+        // Mở khóa âm thanh ngay lần tương tác đầu tiên (tương thích chính sách autoplay)
+        function unlockAudioOnce() {
+            ensureAudioCtx();
             if (musicPlaying && !musicTimer) {
                 startMusicLoop();
             }
         }
         window.addEventListener('pointerdown', unlockAudioOnce, { once: true });
+        window.addEventListener('keydown', unlockAudioOnce, { once: true });
 
-        // Thu gọn / mở rộng thanh menu
-        let dockCollapsed = false;
+        // Thu gọn / mở rộng thanh điều khiển
+        let dockExpanded = true;
+        dockControls.style.maxWidth = '760px';
         btnToggleDock.addEventListener('click', () => {
-            dockCollapsed = !dockCollapsed;
-            if (dockCollapsed) {
-                dockControls.style.maxWidth = '0px';
-                dockControls.style.opacity = '0';
-                dockToggleIcon.style.transform = 'rotate(180deg)';
-            } else {
-                dockControls.style.maxWidth = '600px';
-                dockControls.style.opacity = '1';
-                dockToggleIcon.style.transform = 'rotate(0deg)';
-            }
+            dockExpanded = !dockExpanded;
+            dockControls.style.maxWidth = dockExpanded ? '760px' : '0px';
+            dockControls.style.opacity = dockExpanded ? '1' : '0';
+            dockToggleIcon.style.transform = dockExpanded ? 'rotate(0deg)' : 'rotate(180deg)';
         });
-        dockControls.style.maxWidth = '600px';
 
         // Đổi chế độ đèn
         btnLights.addEventListener('click', () => {
@@ -3332,10 +3763,9 @@
             showToast(snowEnabled ? '❄️ Đã bật tuyết rơi' : '🌙 Đã tắt tuyết rơi');
         });
 
-        // Gọi Ông Già Noel
+        // Gọi Ông Già Noel -> mở giao diện cuộc gọi Ông Noel
         btnSanta.addEventListener('click', () => {
-            triggerSantaPass(true);
-            showToast('🎅 Ông Già Noel & 5 tuần lộc đang bay tới!');
+            startSantaCall();
         });
 
         // Bật/tắt nhạc
