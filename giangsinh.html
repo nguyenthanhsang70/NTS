@@ -275,6 +275,123 @@
                 height: 56px;
             }
         }
+
+        /* Bảng điều khiển trình phát nhạc nổi dạng kính trong suốt */
+        #musicPlayerPanel {
+            opacity: 0;
+            pointer-events: none;
+            transform: translate(-50%, 16px) scale(0.96);
+            transition: opacity 0.28s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+            background: linear-gradient(160deg, rgba(15, 23, 42, 0.24) 0%, rgba(8, 15, 34, 0.34) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            box-shadow: 0 18px 44px rgba(2, 6, 23, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        #musicPlayerPanel.open {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translate(-50%, 0) scale(1);
+        }
+
+        @keyframes vinylSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .vinyl-disc {
+            animation: vinylSpin 7s linear infinite;
+            animation-play-state: paused;
+        }
+
+        .vinyl-disc.spinning {
+            animation-play-state: running;
+        }
+
+        .player-circle-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            color: #ffffff;
+            transition: transform 0.16s ease, background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .player-circle-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.38);
+        }
+
+        .player-circle-btn:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 255, 255, 0.22);
+        }
+
+        .player-circle-btn:active {
+            transform: scale(0.92);
+        }
+
+        .player-play-btn {
+            background: linear-gradient(135deg, #2dd4bf 0%, #38e8ff 100%);
+            color: #060914;
+            box-shadow: 0 0 26px rgba(45, 212, 191, 0.45), 0 6px 16px rgba(0, 0, 0, 0.35);
+            transition: transform 0.16s ease, box-shadow 0.2s ease, filter 0.2s ease;
+        }
+
+        .player-play-btn:hover {
+            filter: brightness(1.06);
+            box-shadow: 0 0 32px rgba(45, 212, 191, 0.62), 0 8px 18px rgba(0, 0, 0, 0.4);
+        }
+
+        .player-play-btn:active {
+            transform: scale(0.93);
+        }
+
+        /* Thanh kéo âm lượng tùy biến đồng bộ màu xanh ngọc */
+        .music-vol-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 7px;
+            border-radius: 9999px;
+            outline: none;
+            cursor: pointer;
+            background: linear-gradient(to right, #2dd4bf 0%, #2dd4bf 65%, rgba(255, 255, 255, 0.18) 65%, rgba(255, 255, 255, 0.18) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .music-vol-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 9999px;
+            background: #2dd4bf;
+            box-shadow: 0 0 12px rgba(45, 212, 191, 0.65);
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+
+        .music-vol-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.1);
+        }
+
+        .music-vol-slider::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border: none;
+            border-radius: 9999px;
+            background: #2dd4bf;
+            box-shadow: 0 0 12px rgba(45, 212, 191, 0.65);
+            cursor: pointer;
+        }
+
+        @media screen and (max-height: 460px) and (orientation: landscape) {
+            #musicPlayerPanel {
+                bottom: 4.1rem;
+                padding: 0.9rem 1.1rem;
+                width: min(90vw, 340px);
+            }
+        }
     </style>
 </head>
 <body class="relative w-full h-full overflow-hidden">
@@ -366,6 +483,16 @@
                     </svg>
                     <span id="musicLabel">Nhạc: Bật</span>
                 </button>
+
+                <!-- Nút đổi bài nhạc Giáng Sinh -->
+                <button id="btnNextSong" type="button" title="Đổi sang bài nhạc khác"
+                    class="dock-btn h-9 px-2.5 sm:px-3.5 rounded-full border flex items-center gap-1.5 text-xs sm:text-sm font-semibold whitespace-nowrap">
+                    <svg class="w-4 h-4 text-rose-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="5 4 15 12 5 20 5 4"></polygon>
+                        <line x1="19" y1="5" x2="19" y2="19"></line>
+                    </svg>
+                    <span>Đổi bài</span>
+                </button>
             </div>
         </div>
     </nav>
@@ -374,6 +501,101 @@
     <div id="toastBox" class="toast-pill fixed top-4 left-1/2 z-30 px-4 py-2 rounded-full toast-glass text-xs sm:text-sm font-medium text-amber-100 whitespace-nowrap">
         ✨ Giáng Sinh An Lành!
     </div>
+
+    <!-- Bảng trình phát nhạc nổi khi nhấn nút Đổi bài -->
+    <section id="musicPlayerPanel" role="dialog" aria-label="Trình phát nhạc nền"
+        class="fixed left-1/2 bottom-20 sm:bottom-24 z-30 w-[min(92vw,370px)] rounded-[28px] p-5 text-white">
+        <!-- Hàng trên: Đĩa than xoay, tên bài hát & nút đóng -->
+        <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3.5 min-w-0">
+                <div id="playerVinyl" class="vinyl-disc w-12 h-12 rounded-full shrink-0 shadow-[0_6px_16px_rgba(0,0,0,0.6)]">
+                    <svg viewBox="0 0 64 64" class="w-full h-full" aria-hidden="true">
+                        <defs>
+                            <radialGradient id="vinylGloss" cx="35%" cy="30%" r="70%">
+                                <stop offset="0%" stop-color="#3f3f46"/>
+                                <stop offset="45%" stop-color="#111116"/>
+                                <stop offset="100%" stop-color="#050508"/>
+                            </radialGradient>
+                        </defs>
+                        <circle cx="32" cy="32" r="31" fill="url(#vinylGloss)" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>
+                        <!-- Các rãnh đĩa than -->
+                        <circle cx="32" cy="32" r="25" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="0.9"/>
+                        <circle cx="32" cy="32" r="21" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="0.8"/>
+                        <circle cx="32" cy="32" r="17" fill="none" stroke="rgba(255,255,255,0.11)" stroke-width="0.8"/>
+                        <!-- Vệt sáng bóng trên mặt đĩa -->
+                        <path d="M12 18 A24 24 0 0 1 28 8" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="2.5" stroke-linecap="round"/>
+                        <path d="M52 46 A24 24 0 0 1 36 56" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="2.2" stroke-linecap="round"/>
+                        <!-- Nhãn tròn ở tâm đĩa -->
+                        <circle cx="32" cy="32" r="10.5" fill="#e7d9b9" stroke="#b91c1c" stroke-width="1.2"/>
+                        <circle cx="32" cy="32" r="6.5" fill="none" stroke="#92400e" stroke-width="0.7" stroke-dasharray="2 1.5"/>
+                        <circle cx="32" cy="32" r="2.2" fill="#09090b"/>
+                    </svg>
+                </div>
+
+                <div class="min-w-0">
+                    <h3 id="playerSongTitle" class="text-[17px] font-bold text-white leading-tight truncate">
+                        Jingle Bells
+                    </h3>
+                    <p class="mt-1 text-[11px] font-bold tracking-[0.16em] text-[#2dd4bf] uppercase">
+                        NHẠC NỀN KHÔNG GIAN
+                    </p>
+                </div>
+            </div>
+
+            <button id="btnPlayerClose" type="button" aria-label="Đóng trình phát nhạc"
+                class="player-circle-btn w-9 h-9 rounded-full flex items-center justify-center shrink-0 text-slate-300">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Hàng giữa: 3 nút điều khiển lùi bài / phát–tạm dừng / qua bài -->
+        <div class="mt-5 mb-5 flex items-center justify-center gap-4">
+            <button id="btnPlayerPrev" type="button" aria-label="Bài trước"
+                class="player-circle-btn w-12 h-12 rounded-full flex items-center justify-center">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M11.5 12L20 18V6l-8.5 6zm-8.5 0L11.5 18V6L3 12z"/>
+                </svg>
+            </button>
+
+            <button id="btnPlayerPlay" type="button" aria-label="Phát hoặc tạm dừng"
+                class="player-play-btn w-16 h-16 rounded-full flex items-center justify-center">
+                <!-- Icon Phát -->
+                <svg id="playerIconPlay" class="w-7 h-7 translate-x-0.5 hidden" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M8 5.14v13.72a1 1 0 0 0 1.53.85l10.6-6.86a1 1 0 0 0 0-1.7L9.53 4.29A1 1 0 0 0 8 5.14z"/>
+                </svg>
+                <!-- Icon Tạm dừng -->
+                <svg id="playerIconPause" class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor">
+                    <rect x="6" y="5" width="4.5" height="14" rx="1.4"></rect>
+                    <rect x="13.5" y="5" width="4.5" height="14" rx="1.4"></rect>
+                </svg>
+            </button>
+
+            <button id="btnPlayerNext" type="button" aria-label="Bài tiếp theo"
+                class="player-circle-btn w-12 h-12 rounded-full flex items-center justify-center">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M4 18l8.5-6L4 6v12zm8.5-12v12L21 12l-8.5-6z"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Đường kẻ ngang ngăn cách -->
+        <div class="h-px w-full bg-white/20 mb-4"></div>
+
+        <!-- Hàng dưới: Điều chỉnh âm lượng -->
+        <div class="flex items-center gap-3.5">
+            <span class="text-[11px] font-semibold tracking-[0.08em] text-slate-200/90 uppercase leading-tight shrink-0">
+                ÂM<br>LƯỢNG
+            </span>
+            <input id="musicVolumeSlider" type="range" min="0" max="100" value="65" aria-label="Âm lượng nhạc nền"
+                class="music-vol-slider flex-1" />
+            <span id="musicVolumeValue" class="text-xs font-bold text-[#2dd4bf] tabular-nums w-9 text-right shrink-0">
+                65%
+            </span>
+        </div>
+    </section>
 
     <!-- Modal Thiệp Chúc Mừng Giáng Sinh (tự mở khi hộp quà vàng dừng giữa chừng) -->
     <div id="cardModal" class="card-modal fixed inset-0 z-40 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm">
@@ -3335,7 +3557,24 @@
         const btnSanta = document.getElementById('btnSanta');
         const btnMusic = document.getElementById('btnMusic');
         const musicLabel = document.getElementById('musicLabel');
+        const btnNextSong = document.getElementById('btnNextSong');
         const toastBox = document.getElementById('toastBox');
+        const snowLabel = document.getElementById('snowLabel');
+
+        // Tham chiếu bảng trình phát nhạc nổi
+        const musicPlayerPanel = document.getElementById('musicPlayerPanel');
+        const playerVinyl = document.getElementById('playerVinyl');
+        const playerSongTitle = document.getElementById('playerSongTitle');
+        const btnPlayerClose = document.getElementById('btnPlayerClose');
+        const btnPlayerPrev = document.getElementById('btnPlayerPrev');
+        const btnPlayerPlay = document.getElementById('btnPlayerPlay');
+        const btnPlayerNext = document.getElementById('btnPlayerNext');
+        const playerIconPlay = document.getElementById('playerIconPlay');
+        const playerIconPause = document.getElementById('playerIconPause');
+        const musicVolumeSlider = document.getElementById('musicVolumeSlider');
+        const musicVolumeValue = document.getElementById('musicVolumeValue');
+
+        // Tham chiếu modal thiệp chúc mừng & màn hình cuộc gọi Ông Noel
         const cardModal = document.getElementById('cardModal');
         const wishText = document.getElementById('wishText');
         const btnCopyWish = document.getElementById('btnCopyWish');
@@ -3349,28 +3588,20 @@
         const btnCallHangup = document.getElementById('btnCallHangup');
         const btnCallSpeaker = document.getElementById('btnCallSpeaker');
 
-        let santaCallActive = false;
-        let santaCallEnding = false;
-        let santaCallSpeakerOn = true;
-        let santaCallMuted = false;
-        let santaCallSeconds = 0;
-        let santaCallTimerId = null;
-        let santaCallTimeouts = [];
-
-        let toastTimer = null;
+        let toastTimeout = null;
         function showToast(msg) {
             if (!toastBox) return;
             toastBox.textContent = msg;
             toastBox.classList.add('show');
-            if (toastTimer) clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => {
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
                 toastBox.classList.remove('show');
             }, 2400);
         }
 
         function openGreetingCard() {
-            if (!cardModal || !wishText) return;
-            wishText.textContent = getRandomWish();
+            if (!cardModal) return;
+            if (wishText) wishText.textContent = getRandomWish();
             cardModal.classList.add('open');
         }
 
@@ -3379,102 +3610,301 @@
             cardModal.classList.remove('open');
         }
 
-        // Bộ tổng hợp âm thanh hộp nhạc Jingle Bells (Web Audio API)
+        // Bộ phát nhạc nền ưu tiên link file .mp3 (tự dự phòng hộp nhạc Web Audio nếu file .mp3 chưa có)
         let audioCtx = null;
         let musicPlaying = true;
+        let musicVolume = 0.65; // Mặc định 65% giống bảng điều khiển mẫu
         let musicTimer = null;
         let melodyIdx = 0;
+        let currentSongIdx = 0;
 
-        const jingleBellsNotes = [
-            // E5 E5 E5 | E5 E5 E5 | E5 G5 C5 D5 | E5
-            [659.25, 0.28], [659.25, 0.28], [659.25, 0.56],
-            [659.25, 0.28], [659.25, 0.28], [659.25, 0.56],
-            [659.25, 0.28], [783.99, 0.28], [523.25, 0.40], [587.33, 0.18], [659.25, 0.85],
-            // F5 F5 F5 F5 | F5 E5 E5 E5 | E5 D5 D5 E5 | D5 G5
-            [698.46, 0.28], [698.46, 0.28], [698.46, 0.40], [698.46, 0.18],
-            [698.46, 0.28], [659.25, 0.28], [659.25, 0.28], [659.25, 0.28],
-            [659.25, 0.28], [587.33, 0.28], [587.33, 0.28], [659.25, 0.28],
-            [587.33, 0.56], [783.99, 0.56],
-            // E5 E5 E5 | E5 E5 E5 | E5 G5 C5 D5 | E5
-            [659.25, 0.28], [659.25, 0.28], [659.25, 0.56],
-            [659.25, 0.28], [659.25, 0.28], [659.25, 0.56],
-            [659.25, 0.28], [783.99, 0.28], [523.25, 0.40], [587.33, 0.18], [659.25, 0.85],
-            // F5 F5 F5 F5 | F5 E5 E5 E5 | G5 G5 F5 D5 | C5
-            [698.46, 0.28], [698.46, 0.28], [698.46, 0.40], [698.46, 0.18],
-            [698.46, 0.28], [659.25, 0.28], [659.25, 0.28], [659.25, 0.28],
-            [783.99, 0.28], [783.99, 0.28], [698.46, 0.28], [587.33, 0.28],
-            [523.25, 0.95]
+        // Trình phát file .mp3 chuẩn HTML5 Audio
+        const bgAudio = new Audio();
+        bgAudio.preload = 'auto';
+        bgAudio.volume = musicVolume;
+        let loadedSongIdx = -1;
+        const mp3UnavailableSet = new Set();
+
+        // Danh sách 5 bản nhạc Giáng Sinh dạng link file .mp3
+        // Bạn chỉ cần thay trường 'src' bằng đường dẫn file .mp3 trên máy hoặc link URL .mp3 của bạn
+        const christmasSongs = [
+            {
+                title: 'Jingle Bells',
+                src: 'music/jingle-bells.mp3',
+                notes: [
+                    // E5 E5 E5 | E5 E5 E5 | E5 G5 C5 D5 | E5
+                    [659.25, 0.28], [659.25, 0.28], [659.25, 0.56],
+                    [659.25, 0.28], [659.25, 0.28], [659.25, 0.56],
+                    [659.25, 0.28], [783.99, 0.28], [523.25, 0.40], [587.33, 0.18], [659.25, 0.85],
+                    // F5 F5 F5 F5 | F5 E5 E5 E5 | E5 D5 D5 E5 | D5 G5
+                    [698.46, 0.28], [698.46, 0.28], [698.46, 0.40], [698.46, 0.18],
+                    [698.46, 0.28], [659.25, 0.28], [659.25, 0.28], [659.25, 0.28],
+                    [659.25, 0.28], [587.33, 0.28], [587.33, 0.28], [659.25, 0.28],
+                    [587.33, 0.56], [783.99, 0.56],
+                    // E5 E5 E5 | E5 E5 E5 | E5 G5 C5 D5 | E5
+                    [659.25, 0.28], [659.25, 0.28], [659.25, 0.56],
+                    [659.25, 0.28], [659.25, 0.28], [659.25, 0.56],
+                    [659.25, 0.28], [783.99, 0.28], [523.25, 0.40], [587.33, 0.18], [659.25, 0.85],
+                    // F5 F5 F5 F5 | F5 E5 E5 E5 | G5 G5 F5 D5 | C5
+                    [698.46, 0.28], [698.46, 0.28], [698.46, 0.40], [698.46, 0.18],
+                    [698.46, 0.28], [659.25, 0.28], [659.25, 0.28], [659.25, 0.28],
+                    [783.99, 0.28], [783.99, 0.28], [698.46, 0.28], [587.33, 0.28],
+                    [523.25, 0.95]
+                ]
+            },
+            {
+                title: 'We Wish You a Merry Christmas',
+                src: 'music/we-wish-you-a-merry-christmas.mp3',
+                notes: [
+                    // We wish you a merry Christmas
+                    [587.33, 0.36], [783.99, 0.36], [783.99, 0.18], [880.00, 0.18], [783.99, 0.18], [739.99, 0.18], [659.25, 0.36], [659.25, 0.36],
+                    // We wish you a merry Christmas
+                    [659.25, 0.36], [880.00, 0.36], [880.00, 0.18], [987.77, 0.18], [880.00, 0.18], [783.99, 0.18], [739.99, 0.36], [587.33, 0.36],
+                    // We wish you a merry Christmas
+                    [587.33, 0.36], [987.77, 0.36], [987.77, 0.18], [1046.50, 0.18], [987.77, 0.18], [880.00, 0.18], [783.99, 0.36], [659.25, 0.36],
+                    // And a happy New Year
+                    [587.33, 0.18], [587.33, 0.18], [659.25, 0.36], [880.00, 0.36], [739.99, 0.36], [783.99, 0.72],
+                    // Good tidings we bring to you and your kin
+                    [587.33, 0.36], [783.99, 0.36], [783.99, 0.36], [783.99, 0.36], [739.99, 0.72],
+                    [739.99, 0.36], [783.99, 0.36], [739.99, 0.36], [659.25, 0.36], [587.33, 0.72],
+                    // Good tidings for Christmas and a happy New Year
+                    [880.00, 0.36], [987.77, 0.36], [880.00, 0.36], [783.99, 0.36], [1174.66, 0.36], [587.33, 0.36],
+                    [587.33, 0.18], [587.33, 0.18], [659.25, 0.36], [880.00, 0.36], [739.99, 0.36], [783.99, 0.95]
+                ]
+            },
+            {
+                title: 'Silent Night (Đêm Thánh Vô Cùng)',
+                src: 'music/silent-night.mp3',
+                notes: [
+                    // Silent night, holy night
+                    [523.25, 0.56], [587.33, 0.20], [523.25, 0.38], [440.00, 0.92],
+                    [523.25, 0.56], [587.33, 0.20], [523.25, 0.38], [440.00, 0.92],
+                    // All is calm, all is bright
+                    [783.99, 0.68], [783.99, 0.34], [659.25, 0.92],
+                    [698.46, 0.68], [698.46, 0.34], [523.25, 0.92],
+                    // Round yon virgin, mother and child
+                    [587.33, 0.68], [587.33, 0.34], [698.46, 0.54], [659.25, 0.20], [587.33, 0.36],
+                    [523.25, 0.54], [587.33, 0.20], [523.25, 0.36], [440.00, 0.92],
+                    // Holy infant so tender and mild
+                    [587.33, 0.68], [587.33, 0.34], [698.46, 0.54], [659.25, 0.20], [587.33, 0.36],
+                    [523.25, 0.54], [587.33, 0.20], [523.25, 0.36], [440.00, 0.92],
+                    // Sleep in heavenly peace
+                    [783.99, 0.68], [783.99, 0.34], [932.33, 0.54], [783.99, 0.20], [659.25, 0.36],
+                    [698.46, 0.92], [880.00, 0.92],
+                    // Sleep in heavenly peace
+                    [698.46, 0.54], [523.25, 0.20], [440.00, 0.36],
+                    [523.25, 0.54], [466.16, 0.20], [392.00, 0.36], [349.23, 1.25]
+                ]
+            },
+            {
+                title: 'O Christmas Tree (Cây Thông Noel)',
+                src: 'music/o-christmas-tree.mp3',
+                notes: [
+                    // O Christmas tree, O Christmas tree
+                    [392.00, 0.32], [523.25, 0.24], [523.25, 0.14], [523.25, 0.46],
+                    [587.33, 0.30], [659.25, 0.24], [659.25, 0.14], [659.25, 0.48],
+                    // How lovely are thy branches
+                    [659.25, 0.20], [587.33, 0.20], [659.25, 0.20], [698.46, 0.36],
+                    [493.88, 0.36], [587.33, 0.36], [523.25, 0.78],
+                    // O Christmas tree, O Christmas tree
+                    [392.00, 0.32], [523.25, 0.24], [523.25, 0.14], [523.25, 0.46],
+                    [587.33, 0.30], [659.25, 0.24], [659.25, 0.14], [659.25, 0.48],
+                    // How lovely are thy branches
+                    [659.25, 0.20], [587.33, 0.20], [659.25, 0.20], [698.46, 0.36],
+                    [493.88, 0.36], [587.33, 0.36], [523.25, 0.78],
+                    // Not only green when summer's here
+                    [783.99, 0.20], [783.99, 0.20], [659.25, 0.22], [880.00, 0.50],
+                    [783.99, 0.20], [783.99, 0.20], [698.46, 0.22], [698.46, 0.50],
+                    // But also when 'tis cold and drear
+                    [698.46, 0.20], [698.46, 0.20], [587.33, 0.22], [783.99, 0.50],
+                    [698.46, 0.20], [698.46, 0.20], [659.25, 0.22], [659.25, 0.50],
+                    // O Christmas tree, O Christmas tree
+                    [392.00, 0.32], [523.25, 0.24], [523.25, 0.14], [523.25, 0.46],
+                    [587.33, 0.30], [659.25, 0.24], [659.25, 0.14], [659.25, 0.48],
+                    // How lovely are thy branches
+                    [659.25, 0.20], [587.33, 0.20], [659.25, 0.20], [698.46, 0.36],
+                    [493.88, 0.36], [587.33, 0.36], [523.25, 0.98]
+                ]
+            },
+            {
+                title: 'Deck the Halls',
+                src: 'music/deck-the-halls.mp3',
+                notes: [
+                    // Deck the halls with boughs of holly
+                    [783.99, 0.36], [698.46, 0.18], [659.25, 0.28], [587.33, 0.28],
+                    [523.25, 0.28], [587.33, 0.28], [659.25, 0.28], [523.25, 0.28],
+                    // Fa la la la la, la la la la
+                    [587.33, 0.18], [659.25, 0.18], [698.46, 0.18], [587.33, 0.18],
+                    [659.25, 0.36], [587.33, 0.18], [523.25, 0.28], [493.88, 0.28], [523.25, 0.56],
+                    // 'Tis the season to be jolly
+                    [783.99, 0.36], [698.46, 0.18], [659.25, 0.28], [587.33, 0.28],
+                    [523.25, 0.28], [587.33, 0.28], [659.25, 0.28], [523.25, 0.28],
+                    // Fa la la la la, la la la la
+                    [587.33, 0.18], [659.25, 0.18], [698.46, 0.18], [587.33, 0.18],
+                    [659.25, 0.36], [587.33, 0.18], [523.25, 0.28], [493.88, 0.28], [523.25, 0.56],
+                    // Don we now our gay apparel
+                    [587.33, 0.36], [659.25, 0.18], [698.46, 0.28], [587.33, 0.28],
+                    [659.25, 0.36], [698.46, 0.18], [783.99, 0.28], [587.33, 0.28],
+                    // Fa la la, la la la, la la la
+                    [659.25, 0.18], [739.99, 0.18], [783.99, 0.28], [880.00, 0.18], [987.77, 0.18], [1046.50, 0.28],
+                    [987.77, 0.28], [880.00, 0.28], [783.99, 0.56],
+                    // Troll the ancient Yuletide carol
+                    [783.99, 0.36], [698.46, 0.18], [659.25, 0.28], [587.33, 0.28],
+                    [523.25, 0.28], [587.33, 0.28], [659.25, 0.28], [523.25, 0.28],
+                    // Fa la la la la, la la la la
+                    [880.00, 0.18], [880.00, 0.18], [880.00, 0.18], [880.00, 0.18],
+                    [783.99, 0.36], [698.46, 0.18], [659.25, 0.28], [587.33, 0.28], [523.25, 0.90]
+                ]
+            }
         ];
+
+        // Tự động chuyển sang bài .mp3 tiếp theo khi phát hết bài hiện tại
+        bgAudio.addEventListener('ended', () => {
+            if (!musicPlaying || santaCallActive) return;
+            currentSongIdx = (currentSongIdx + 1) % christmasSongs.length;
+            melodyIdx = 0;
+            loadedSongIdx = -1;
+            updateMusicButtonTitles();
+            showToast(`🎵 Chuyển bài: ${christmasSongs[currentSongIdx].title}`);
+            startMusicLoop();
+        });
+
+        // Nếu link file .mp3 chưa tồn tại hoặc lỗi tải -> tự động phát hộp nhạc dự phòng
+        bgAudio.addEventListener('error', () => {
+            const failedIdx = loadedSongIdx;
+            if (failedIdx >= 0) {
+                mp3UnavailableSet.add(failedIdx);
+            }
+            if (musicPlaying && !santaCallActive && failedIdx === currentSongIdx) {
+                startFallbackMusicBox();
+            }
+        });
+
+        function updateMusicButtonTitles() {
+            const song = christmasSongs[currentSongIdx];
+            const info = `${song.title} (${currentSongIdx + 1}/${christmasSongs.length})`;
+            if (btnMusic) btnMusic.title = `Bật/tắt nhạc — ${info}`;
+            if (btnNextSong) btnNextSong.title = `Mở trình phát & đổi bài (${info})`;
+            updateMusicPlayerUI();
+        }
+
+        function updateVolumeSliderUI() {
+            const pct = Math.round(musicVolume * 100);
+            if (musicVolumeValue) musicVolumeValue.textContent = `${pct}%`;
+            if (musicVolumeSlider) {
+                musicVolumeSlider.value = String(pct);
+                musicVolumeSlider.style.background = `linear-gradient(to right, #2dd4bf 0%, #2dd4bf ${pct}%, rgba(255, 255, 255, 0.18) ${pct}%, rgba(255, 255, 255, 0.18) 100%)`;
+            }
+        }
+
+        function updateMusicPlayerUI() {
+            const song = christmasSongs[currentSongIdx];
+            if (playerSongTitle && song) playerSongTitle.textContent = song.title;
+            if (playerVinyl) playerVinyl.classList.toggle('spinning', musicPlaying && !santaCallActive);
+            if (playerIconPlay) playerIconPlay.classList.toggle('hidden', musicPlaying);
+            if (playerIconPause) playerIconPause.classList.toggle('hidden', !musicPlaying);
+            if (btnMusic) btnMusic.classList.toggle('active', musicPlaying);
+            if (musicLabel) musicLabel.textContent = musicPlaying ? 'Nhạc: Bật' : 'Nhạc: Tắt';
+            updateVolumeSliderUI();
+        }
+
+        function toggleMusicPlayerPanel(forceState) {
+            if (!musicPlayerPanel) return;
+            const shouldOpen = typeof forceState === 'boolean'
+                ? forceState
+                : !musicPlayerPanel.classList.contains('open');
+            musicPlayerPanel.classList.toggle('open', shouldOpen);
+            if (btnNextSong) btnNextSong.classList.toggle('active', shouldOpen);
+            if (shouldOpen) {
+                updateMusicPlayerUI();
+            }
+        }
 
         function ensureAudioCtx() {
             try {
                 if (!audioCtx) {
-                    const AudioCtxClass = window.AudioContext || window.webkitAudioContext;
-                    if (AudioCtxClass) audioCtx = new AudioCtxClass();
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    if (!AudioCtx) return null;
+                    audioCtx = new AudioCtx();
                 }
-                if (audioCtx && audioCtx.state === 'suspended') {
+                if (audioCtx.state === 'suspended') {
                     audioCtx.resume().catch(() => {});
                 }
-            } catch (e) {}
-            return audioCtx;
+                return audioCtx;
+            } catch (e) {
+                return null;
+            }
         }
 
-        function playMusicBoxNote(freq, duration) {
+        function playMusicBoxNote(freq, dur) {
+            const ac = ensureAudioCtx();
+            if (!ac || ac.state !== 'running' || musicVolume <= 0.001) return;
             try {
-                const ac = ensureAudioCtx();
-                if (!ac || ac.state !== 'running') return;
                 const now = ac.currentTime;
                 const osc = ac.createOscillator();
                 const overtone = ac.createOscillator();
                 const gain = ac.createGain();
+                const overGain = ac.createGain();
 
                 osc.type = 'sine';
                 osc.frequency.setValueAtTime(freq, now);
+
                 overtone.type = 'triangle';
                 overtone.frequency.setValueAtTime(freq * 2, now);
 
-                const overtoneGain = ac.createGain();
-                overtoneGain.gain.setValueAtTime(0.08, now);
-
+                const peak = 0.13 * musicVolume;
                 gain.gain.setValueAtTime(0.0001, now);
-                gain.gain.exponentialRampToValueAtTime(0.085, now + 0.02);
-                gain.gain.exponentialRampToValueAtTime(0.0001, now + Math.max(0.18, duration * 1.15));
+                gain.gain.exponentialRampToValueAtTime(Math.max(0.0002, peak), now + 0.015);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + Math.max(0.18, dur * 1.35));
+
+                overGain.gain.setValueAtTime(0.0001, now);
+                overGain.gain.exponentialRampToValueAtTime(Math.max(0.0002, peak * 0.25), now + 0.012);
+                overGain.gain.exponentialRampToValueAtTime(0.0001, now + Math.max(0.12, dur * 0.7));
 
                 osc.connect(gain);
-                overtone.connect(overtoneGain);
-                overtoneGain.connect(gain);
+                overtone.connect(overGain);
                 gain.connect(ac.destination);
+                overGain.connect(ac.destination);
 
                 osc.start(now);
                 overtone.start(now);
-                osc.stop(now + Math.max(0.22, duration * 1.2));
-                overtone.stop(now + Math.max(0.22, duration * 1.2));
+                osc.stop(now + Math.max(0.2, dur * 1.4));
+                overtone.stop(now + Math.max(0.15, dur * 0.75));
             } catch (e) {}
         }
 
         function playBellChime() {
+            const ac = ensureAudioCtx();
+            if (!ac || ac.state !== 'running') return;
             try {
-                const ac = ensureAudioCtx();
-                if (!ac || ac.state !== 'running') return;
-                const freqs = [1046.5, 1318.5, 1567.98];
-                freqs.forEach((f, idx) => {
-                    const now = ac.currentTime + idx * 0.07;
+                const now = ac.currentTime;
+                [1046.5, 1318.5, 1568.0].forEach((freq, idx) => {
                     const osc = ac.createOscillator();
-                    const g = ac.createGain();
+                    const gain = ac.createGain();
                     osc.type = 'sine';
-                    osc.frequency.setValueAtTime(f, now);
-                    g.gain.setValueAtTime(0.0001, now);
-                    g.gain.exponentialRampToValueAtTime(0.07, now + 0.015);
-                    g.gain.exponentialRampToValueAtTime(0.0001, now + 0.45);
-                    osc.connect(g);
-                    g.connect(ac.destination);
-                    osc.start(now);
-                    osc.stop(now + 0.48);
+                    osc.frequency.setValueAtTime(freq, now + idx * 0.07);
+                    gain.gain.setValueAtTime(0.0001, now + idx * 0.07);
+                    gain.gain.exponentialRampToValueAtTime(0.08, now + idx * 0.07 + 0.015);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.07 + 0.45);
+                    osc.connect(gain);
+                    gain.connect(ac.destination);
+                    osc.start(now + idx * 0.07);
+                    osc.stop(now + idx * 0.07 + 0.48);
                 });
             } catch (e) {}
         }
 
-        function startMusicLoop() {
+        function stopMusicPlayback() {
+            if (musicTimer) {
+                clearTimeout(musicTimer);
+                musicTimer = null;
+            }
+            try {
+                if (!bgAudio.paused) bgAudio.pause();
+            } catch (e) {}
+        }
+
+        function startFallbackMusicBox() {
             if (!musicPlaying) return;
             if (musicTimer) {
                 clearTimeout(musicTimer);
@@ -3483,10 +3913,24 @@
             const step = () => {
                 if (!musicPlaying) return;
                 if (!isPageHidden && !isPortraitPhone && !santaCallActive) {
-                    const [freq, dur] = jingleBellsNotes[melodyIdx];
+                    const song = christmasSongs[currentSongIdx];
+                    if (!song.notes || !song.notes.length) {
+                        musicTimer = setTimeout(step, 500);
+                        return;
+                    }
+                    const [freq, dur] = song.notes[melodyIdx];
                     playMusicBoxNote(freq, dur);
-                    melodyIdx = (melodyIdx + 1) % jingleBellsNotes.length;
-                    musicTimer = setTimeout(step, Math.round(dur * 1000));
+                    melodyIdx++;
+                    if (melodyIdx >= song.notes.length) {
+                        melodyIdx = 0;
+                        currentSongIdx = (currentSongIdx + 1) % christmasSongs.length;
+                        loadedSongIdx = -1;
+                        updateMusicButtonTitles();
+                        showToast(`🎵 Chuyển bài: ${christmasSongs[currentSongIdx].title}`);
+                        musicTimer = setTimeout(() => startMusicLoop(), dur * 1000 + 900);
+                        return;
+                    }
+                    musicTimer = setTimeout(step, dur * 1000);
                 } else {
                     musicTimer = setTimeout(step, 400);
                 }
@@ -3494,297 +3938,416 @@
             step();
         }
 
+        function startMusicLoop() {
+            if (!musicPlaying) return;
+            stopMusicPlayback();
+            updateMusicButtonTitles();
+
+            if (isPageHidden || isPortraitPhone || santaCallActive) return;
+
+            const song = christmasSongs[currentSongIdx];
+            if (song && song.src && !mp3UnavailableSet.has(currentSongIdx)) {
+                bgAudio.volume = musicVolume;
+                if (loadedSongIdx !== currentSongIdx) {
+                    loadedSongIdx = currentSongIdx;
+                    bgAudio.src = song.src;
+                    bgAudio.currentTime = 0;
+                    bgAudio.load();
+                }
+                const playPromise = bgAudio.play();
+                if (playPromise && typeof playPromise.catch === 'function') {
+                    playPromise.catch((err) => {
+                        // Trình duyệt chặn tự động phát trước tương tác: chờ người dùng chạm lần đầu
+                        if (err && err.name === 'NotAllowedError') return;
+                        mp3UnavailableSet.add(currentSongIdx);
+                        if (musicPlaying && !santaCallActive) {
+                            startFallbackMusicBox();
+                        }
+                    });
+                }
+                return;
+            }
+
+            startFallbackMusicBox();
+        }
+
+        function switchToSongByDelta(delta) {
+            ensureAudioCtx();
+            stopMusicPlayback();
+            currentSongIdx = (currentSongIdx + delta + christmasSongs.length) % christmasSongs.length;
+            melodyIdx = 0;
+            loadedSongIdx = -1;
+            musicPlaying = true;
+            updateMusicButtonTitles();
+            const song = christmasSongs[currentSongIdx];
+            showToast(`🎵 ${song.title} (${currentSongIdx + 1}/${christmasSongs.length})`);
+            startMusicLoop();
+        }
+
+        function switchToNextSong() {
+            switchToSongByDelta(1);
+        }
+
+        function switchToPrevSong() {
+            switchToSongByDelta(-1);
+        }
+
+        function toggleMusicPlayback() {
+            ensureAudioCtx();
+            musicPlaying = !musicPlaying;
+            updateMusicPlayerUI();
+            if (musicPlaying) {
+                startMusicLoop();
+                const song = christmasSongs[currentSongIdx];
+                showToast(`🎵 Đang phát: ${song.title} (${currentSongIdx + 1}/${christmasSongs.length})`);
+            } else {
+                stopMusicPlayback();
+                showToast('🔇 Đã tạm tắt nhạc');
+            }
+        }
+
         // Chọn giọng đọc tiếng Việt rõ ràng nhất có trên thiết bị/trình duyệt
         let cachedViVoice = null;
-        function selectVietnameseVoice() {
+
+        function getBestVietnameseVoice() {
+            if (typeof window === 'undefined' || !('speechSynthesis' in window)) return null;
+            const voices = window.speechSynthesis.getVoices() || [];
+            if (!voices.length) return null;
+
+            const viVoices = voices.filter(v => (v.lang || '').toLowerCase().startsWith('vi'));
+            if (!viVoices.length) return null;
+
+            const preferred = viVoices.find(v => /google|hoaimy|namminh|linh/i.test(v.name || ''));
+            cachedViVoice = preferred || viVoices[0];
+            return cachedViVoice;
+        }
+
+        if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+            getBestVietnameseVoice();
+            if ('onvoiceschanged' in window.speechSynthesis) {
+                window.speechSynthesis.onvoiceschanged = () => {
+                    getBestVietnameseVoice();
+                };
+            }
+        }
+
+        function speakVietnamese(text, options = {}) {
+            const { rate = 0.96, pitch = 1.0, volume = 1.0, cancelPrev = true, onDone = null } = options;
+            let finished = false;
+            const finishOnce = () => {
+                if (finished) return;
+                finished = true;
+                if (onDone) onDone();
+            };
+
+            if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
+                return null;
+            }
             try {
-                if (!('speechSynthesis' in window)) return null;
-                const voices = window.speechSynthesis.getVoices() || [];
-                if (!voices.length) return null;
-                const viVoices = voices.filter(v => (v.lang || '').toLowerCase().startsWith('vi'));
-                if (!viVoices.length) return null;
-                cachedViVoice =
-                    viVoices.find(v => /google|hoaimy|namminh|linh|an/i.test(v.name)) ||
-                    viVoices[0];
-                return cachedViVoice;
+                if (cancelPrev) window.speechSynthesis.cancel();
+                const utter = new SpeechSynthesisUtterance(text);
+                utter.lang = 'vi-VN';
+                utter.rate = rate;
+                utter.pitch = pitch;
+                utter.volume = Math.max(0, Math.min(1, volume));
+                const voice = cachedViVoice || getBestVietnameseVoice();
+                if (voice) utter.voice = voice;
+                utter.onend = finishOnce;
+                utter.onerror = finishOnce;
+                window.speechSynthesis.speak(utter);
+                return utter;
             } catch (e) {
+                finishOnce();
                 return null;
             }
         }
-        if ('speechSynthesis' in window) {
-            selectVietnameseVoice();
-            window.speechSynthesis.onvoiceschanged = selectVietnameseVoice;
-        }
 
         function speakSantaGreeting() {
-            try {
-                if (!('speechSynthesis' in window) || isPageHidden || isPortraitPhone || santaCallActive) return;
-                if (window.speechSynthesis.speaking) return;
-                const utter = new SpeechSynthesisUtterance('Hô hô! Merry Christmas!');
-                utter.lang = 'en-US';
-                utter.pitch = 0.78;
-                utter.rate = 0.92;
-                utter.volume = 0.85;
-                window.speechSynthesis.speak(utter);
-            } catch (e) {}
+            if (santaCallActive) return;
+            speakVietnamese('Hô hô hô! Merry Christmas! Chúc bạn Giáng Sinh an lành!', {
+                rate: 0.95,
+                pitch: 0.88,
+                volume: 0.9,
+                cancelPrev: false
+            });
         }
 
         function speakKrampusTired(force = false) {
-            try {
-                if (!('speechSynthesis' in window) || isPageHidden || isPortraitPhone || santaCallActive) return;
-                const now = performance.now();
-                if (!force && (now - lastKrampusSpeakTime < 4500 || window.speechSynthesis.speaking)) return;
-                lastKrampusSpeakTime = now;
-                if (force) window.speechSynthesis.cancel();
-
-                const voice = cachedViVoice || selectVietnameseVoice();
-                // Viết "hây dà" hoặc "hai zà" để bộ đọc tiếng Việt phát âm tự nhiên thay vì đánh vần chữ z-z
-                const utter = new SpeechSynthesisUtterance('Xếp mệt quá, hai zà!');
-                utter.lang = 'vi-VN';
-                if (voice) utter.voice = voice;
-                utter.pitch = 0.86;
-                utter.rate = 0.96;
-                utter.volume = 0.95;
-                window.speechSynthesis.speak(utter);
-            } catch (e) {}
+            if (santaCallActive) return;
+            const now = performance.now();
+            if (!force && now - lastKrampusSpeakTime < 5500) return;
+            if (!force && typeof window !== 'undefined' && 'speechSynthesis' in window && window.speechSynthesis.speaking) {
+                return;
+            }
+            lastKrampusSpeakTime = now;
+            speakVietnamese('Xếp mệt quá, hà!', {
+                rate: 0.9,
+                pitch: 0.82,
+                volume: 0.95,
+                cancelPrev: force
+            });
         }
 
-        /* =========================================================
-           11B. LOGIC CUỘC GỌI ÔNG NOEL (ĐỔ CHUÔNG -> NÓI CHUYỆN -> KẾT THÚC)
-           ========================================================= */
-        function playCallTone(freq1, freq2, duration, volume = 0.06) {
-            try {
-                const ac = ensureAudioCtx();
-                if (!ac || ac.state !== 'running') return;
-                const now = ac.currentTime;
-                const g = ac.createGain();
-                g.gain.setValueAtTime(0.0001, now);
-                g.gain.exponentialRampToValueAtTime(volume, now + 0.02);
-                g.gain.setValueAtTime(volume, now + Math.max(0.03, duration - 0.04));
-                g.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-                g.connect(ac.destination);
+        // Giao diện & kịch bản cuộc gọi Ông Noel
+        let santaCallActive = false;
+        let santaCallMuted = false;
+        let santaCallSpeaker = true;
+        let santaCallSeconds = 0;
+        let santaCallTimer = null;
+        let santaCallStepTimer = null;
+        let santaCallCloseTimer = null;
+        let santaCallSessionId = 0;
 
-                [freq1, freq2].forEach((f) => {
-                    if (!f) return;
+        const santaCallLines = [
+            'Hô hô hô! Xin chào bạn! Ông Già Noel đây!',
+            'Chúc bạn một mùa Giáng Sinh an lành, ấm áp và tràn ngập niềm vui bên gia đình nhé!',
+            'Đừng quên đón chờ những món quà bất ngờ dưới gốc cây thông. Tạm biệt bạn!'
+        ];
+
+        function formatCallDuration(sec) {
+            const m = Math.floor(sec / 60).toString().padStart(2, '0');
+            const s = (sec % 60).toString().padStart(2, '0');
+            return `${m}:${s}`;
+        }
+
+        function playRingbackTone() {
+            const ac = ensureAudioCtx();
+            if (!ac || ac.state !== 'running') return;
+            try {
+                const now = ac.currentTime;
+                [440, 480].forEach(freq => {
                     const osc = ac.createOscillator();
+                    const gain = ac.createGain();
                     osc.type = 'sine';
-                    osc.frequency.setValueAtTime(f, now);
-                    osc.connect(g);
+                    osc.frequency.setValueAtTime(freq, now);
+                    gain.gain.setValueAtTime(0.0001, now);
+                    gain.gain.exponentialRampToValueAtTime(0.032, now + 0.04);
+                    gain.gain.setValueAtTime(0.032, now + 0.58);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.68);
+                    osc.connect(gain);
+                    gain.connect(ac.destination);
                     osc.start(now);
-                    osc.stop(now + duration + 0.02);
+                    osc.stop(now + 0.72);
                 });
             } catch (e) {}
         }
 
-        function formatCallTime(sec) {
-            const m = String(Math.floor(sec / 60)).padStart(2, '0');
-            const s = String(sec % 60).padStart(2, '0');
-            return `${m}:${s}`;
-        }
-
         function clearSantaCallTimers() {
-            if (santaCallTimerId) {
-                clearInterval(santaCallTimerId);
-                santaCallTimerId = null;
+            if (santaCallTimer) {
+                clearInterval(santaCallTimer);
+                santaCallTimer = null;
             }
-            for (let i = 0; i < santaCallTimeouts.length; i++) {
-                clearTimeout(santaCallTimeouts[i]);
+            if (santaCallStepTimer) {
+                clearTimeout(santaCallStepTimer);
+                santaCallStepTimer = null;
             }
-            santaCallTimeouts = [];
+            if (santaCallCloseTimer) {
+                clearTimeout(santaCallCloseTimer);
+                santaCallCloseTimer = null;
+            }
         }
 
-        function scheduleCallTimeout(fn, ms) {
-            const id = setTimeout(fn, ms);
-            santaCallTimeouts.push(id);
-            return id;
+        function finishSantaCall() {
+            if (!santaCallActive) return;
+            santaCallSessionId++;
+            clearSantaCallTimers();
+            if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+                try { window.speechSynthesis.cancel(); } catch (e) {}
+            }
+            if (santaCallAvatarWrap) santaCallAvatarWrap.classList.remove('speaking');
+            if (santaCallStatus) santaCallStatus.textContent = 'Cuộc gọi đã kết thúc';
+            if (santaCallSubtitle) {
+                santaCallSubtitle.style.opacity = '0';
+                santaCallSubtitle.textContent = '';
+            }
+            santaCallCloseTimer = setTimeout(() => {
+                if (santaCallOverlay) santaCallOverlay.classList.remove('open');
+                santaCallActive = false;
+                updateMusicPlayerUI();
+                if (musicPlaying) startMusicLoop();
+            }, 1450);
         }
 
-        const santaCallLines = [
-            { text: 'Hô hô hô! Ông Noel đây, chào bạn nhé!', fallbackMs: 3600 },
-            { text: 'Đêm nay ông đang cưỡi đàn tuần lộc đi phát quà Giáng Sinh khắp mọi nơi.', fallbackMs: 4400 },
-            { text: 'Chúc bạn và gia đình một mùa Giáng Sinh thật ấm áp, an lành và tràn ngập niềm vui nha! Hô hô hô!', fallbackMs: 5200 }
-        ];
-
-        function speakSantaCallLine(index) {
-            if (!santaCallActive || santaCallEnding) return;
-            if (index >= santaCallLines.length) {
-                endSantaCall();
+        function runSantaCallDialogue(sessionId, lineIdx = 0) {
+            if (!santaCallActive || sessionId !== santaCallSessionId) return;
+            if (lineIdx >= santaCallLines.length) {
+                finishSantaCall();
                 return;
             }
 
-            const line = santaCallLines[index];
-            santaCallSubtitle.textContent = `“${line.text}”`;
-            santaCallSubtitle.style.opacity = '1';
-            santaCallAvatarWrap.classList.add('speaking');
+            const line = santaCallLines[lineIdx];
+            if (santaCallAvatarWrap) santaCallAvatarWrap.classList.add('speaking');
+            if (santaCallSubtitle) {
+                santaCallSubtitle.textContent = line;
+                santaCallSubtitle.style.opacity = '1';
+            }
 
+            const startTime = performance.now();
+            const fallbackMs = Math.max(3600, line.length * 95);
             let advanced = false;
-            const goNext = () => {
-                if (advanced || !santaCallActive || santaCallEnding) return;
+
+            const advance = (waitMs) => {
+                if (advanced || !santaCallActive || sessionId !== santaCallSessionId) return;
                 advanced = true;
-                santaCallAvatarWrap.classList.remove('speaking');
-                scheduleCallTimeout(() => speakSantaCallLine(index + 1), 450);
+                if (santaCallStepTimer) {
+                    clearTimeout(santaCallStepTimer);
+                    santaCallStepTimer = null;
+                }
+                santaCallStepTimer = setTimeout(() => {
+                    runSantaCallDialogue(sessionId, lineIdx + 1);
+                }, waitMs);
             };
 
-            try {
-                if ('speechSynthesis' in window) {
-                    window.speechSynthesis.cancel();
-                    const utter = new SpeechSynthesisUtterance(line.text);
-                    const voice = cachedViVoice || selectVietnameseVoice();
-                    utter.lang = 'vi-VN';
-                    if (voice) utter.voice = voice;
-                    utter.pitch = 0.85;
-                    utter.rate = 0.96;
-                    utter.volume = santaCallSpeakerOn ? 0.98 : 0.35;
-                    utter.onend = goNext;
-                    utter.onerror = goNext;
-                    window.speechSynthesis.speak(utter);
-                    // Phòng trường hợp một số trình duyệt không kích hoạt onend
-                    scheduleCallTimeout(goNext, line.fallbackMs + 2800);
-                } else {
-                    scheduleCallTimeout(goNext, line.fallbackMs);
+            santaCallStepTimer = setTimeout(() => advance(450), fallbackMs);
+
+            speakVietnamese(line, {
+                rate: 0.94,
+                pitch: 0.88,
+                volume: santaCallSpeaker ? 1.0 : 0.25,
+                cancelPrev: true,
+                onDone: () => {
+                    const elapsed = performance.now() - startTime;
+                    const minRemain = Math.max(550, 2200 - elapsed);
+                    advance(minRemain);
                 }
-            } catch (e) {
-                scheduleCallTimeout(goNext, line.fallbackMs);
-            }
+            });
         }
 
-        function startSantaCall() {
+        function openSantaCall() {
             if (santaCallActive) return;
             ensureAudioCtx();
-            selectVietnameseVoice();
-
+            stopMusicPlayback();
+            closeGreetingCard();
             clearSantaCallTimers();
-            if ('speechSynthesis' in window) {
+            if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
                 try { window.speechSynthesis.cancel(); } catch (e) {}
             }
 
             santaCallActive = true;
-            santaCallEnding = false;
-            santaCallSeconds = 0;
+            updateMusicPlayerUI();
+            santaCallSessionId++;
+            const sessionId = santaCallSessionId;
             santaCallMuted = false;
-            santaCallSpeakerOn = true;
+            santaCallSpeaker = true;
+            santaCallSeconds = 0;
 
-            btnCallMute.classList.remove('toggled');
-            btnCallSpeaker.classList.add('toggled');
-            santaCallAvatarWrap.classList.remove('speaking');
-            santaCallStatus.classList.remove('text-rose-300');
-            santaCallStatus.classList.add('text-white/85');
-            santaCallStatus.textContent = 'Đang gọi...';
-            santaCallSubtitle.textContent = '';
-            santaCallSubtitle.style.opacity = '0';
+            if (btnCallMute) btnCallMute.classList.remove('toggled');
+            if (btnCallSpeaker) btnCallSpeaker.classList.add('toggled');
+            if (santaCallAvatarWrap) santaCallAvatarWrap.classList.remove('speaking');
+            if (santaCallStatus) santaCallStatus.textContent = 'Đang gọi...';
+            if (santaCallSubtitle) {
+                santaCallSubtitle.style.opacity = '0';
+                santaCallSubtitle.textContent = '';
+            }
+            if (santaCallOverlay) santaCallOverlay.classList.add('open');
 
-            santaCallOverlay.classList.add('open');
+            playRingbackTone();
 
-            // Âm chuông đổ nhẹ khi kết nối cuộc gọi
-            playCallTone(440, 480, 0.7, 0.045);
-
-            // Sau 1.3 giây Ông Noel bắt máy, chạy bộ đếm giây và chào hỏi
-            scheduleCallTimeout(() => {
-                if (!santaCallActive || santaCallEnding) return;
-                playCallTone(660, 0, 0.12, 0.04);
-                santaCallStatus.textContent = formatCallTime(0);
-                santaCallTimerId = setInterval(() => {
-                    if (!santaCallActive || santaCallEnding) return;
+            santaCallStepTimer = setTimeout(() => {
+                if (!santaCallActive || sessionId !== santaCallSessionId) return;
+                if (santaCallStatus) santaCallStatus.textContent = formatCallDuration(0);
+                santaCallTimer = setInterval(() => {
+                    if (!santaCallActive || sessionId !== santaCallSessionId) return;
                     santaCallSeconds++;
-                    santaCallStatus.textContent = formatCallTime(santaCallSeconds);
+                    if (santaCallStatus) santaCallStatus.textContent = formatCallDuration(santaCallSeconds);
                 }, 1000);
-                speakSantaCallLine(0);
-            }, 1300);
+                runSantaCallDialogue(sessionId, 0);
+            }, 1250);
         }
 
-        function endSantaCall() {
-            if (!santaCallActive || santaCallEnding) return;
-            santaCallEnding = true;
-            clearSantaCallTimers();
-            if ('speechSynthesis' in window) {
-                try { window.speechSynthesis.cancel(); } catch (e) {}
-            }
-
-            santaCallAvatarWrap.classList.remove('speaking');
-            santaCallStatus.classList.remove('text-white/85');
-            santaCallStatus.classList.add('text-rose-300');
-            santaCallStatus.textContent = 'Cuộc gọi đã kết thúc';
-            santaCallSubtitle.style.opacity = '0';
-
-            // Âm báo cúp máy 2 tiếng bíp nhẹ
-            playCallTone(480, 0, 0.14, 0.05);
-            scheduleCallTimeout(() => playCallTone(360, 0, 0.18, 0.045), 180);
-
-            // Giữ chữ "Cuộc gọi đã kết thúc" khoảng 1.5 giây rồi quay lại khung cảnh bình thường
-            scheduleCallTimeout(() => {
-                santaCallOverlay.classList.remove('open');
-                santaCallActive = false;
-                santaCallEnding = false;
-                triggerSantaPass(false);
-            }, 1500);
+        if (btnCallMute) {
+            btnCallMute.addEventListener('click', () => {
+                santaCallMuted = !santaCallMuted;
+                btnCallMute.classList.toggle('toggled', santaCallMuted);
+                showToast(santaCallMuted ? '🎙️ Đã tắt micro' : '🎙️ Đã bật micro');
+            });
         }
 
-        btnCallHangup.addEventListener('click', endSantaCall);
-        btnCallMute.addEventListener('click', () => {
-            santaCallMuted = !santaCallMuted;
-            btnCallMute.classList.toggle('toggled', santaCallMuted);
-        });
-        btnCallSpeaker.addEventListener('click', () => {
-            santaCallSpeakerOn = !santaCallSpeakerOn;
-            btnCallSpeaker.classList.toggle('toggled', santaCallSpeakerOn);
-        });
-
-        // Mở khóa âm thanh ngay lần tương tác đầu tiên (tương thích chính sách autoplay)
-        function unlockAudioOnce() {
-            ensureAudioCtx();
-            if (musicPlaying && !musicTimer) {
-                startMusicLoop();
-            }
+        if (btnCallSpeaker) {
+            btnCallSpeaker.addEventListener('click', () => {
+                santaCallSpeaker = !santaCallSpeaker;
+                btnCallSpeaker.classList.toggle('toggled', santaCallSpeaker);
+                showToast(santaCallSpeaker ? '🔊 Đã bật loa ngoài' : '🔈 Đã giảm loa ngoài');
+            });
         }
-        window.addEventListener('pointerdown', unlockAudioOnce, { once: true });
-        window.addEventListener('keydown', unlockAudioOnce, { once: true });
+
+        if (btnCallHangup) {
+            btnCallHangup.addEventListener('click', finishSantaCall);
+        }
 
         // Thu gọn / mở rộng thanh điều khiển
         let dockExpanded = true;
-        dockControls.style.maxWidth = '760px';
+        dockControls.style.maxWidth = '920px';
         btnToggleDock.addEventListener('click', () => {
             dockExpanded = !dockExpanded;
-            dockControls.style.maxWidth = dockExpanded ? '760px' : '0px';
+            dockControls.style.maxWidth = dockExpanded ? '920px' : '0px';
             dockControls.style.opacity = dockExpanded ? '1' : '0';
             dockToggleIcon.style.transform = dockExpanded ? 'rotate(0deg)' : 'rotate(180deg)';
         });
 
-        // Đổi chế độ đèn
+        // Mở khóa AudioContext & phát lại file .mp3 sau tương tác đầu tiên để đảm bảo nhạc chạy mượt trên mọi trình duyệt
+        function unlockAudioOnce() {
+            ensureAudioCtx();
+            if (musicPlaying && !santaCallActive && bgAudio.paused && !musicTimer) {
+                startMusicLoop();
+            }
+        }
+        document.addEventListener('pointerdown', unlockAudioOnce, { once: true, passive: true });
+        document.addEventListener('touchstart', unlockAudioOnce, { once: true, passive: true });
+        document.addEventListener('keydown', unlockAudioOnce, { once: true, passive: true });
+
+        // Đổi chế độ đèn cây thông
         btnLights.addEventListener('click', () => {
             lightMode = (lightMode + 1) % lightModeNames.length;
             lightLabel.textContent = lightModeNames[lightMode];
-            showToast(`✨ ${lightModeNames[lightMode]}`);
+            showToast(`💡 ${lightModeNames[lightMode]}`);
         });
 
-        // Bật/tắt tuyết
+        // Bật/tắt tuyết rơi
         btnSnow.addEventListener('click', () => {
             snowEnabled = !snowEnabled;
             btnSnow.classList.toggle('active', snowEnabled);
-            showToast(snowEnabled ? '❄️ Đã bật tuyết rơi' : '🌙 Đã tắt tuyết rơi');
+            if (snowLabel) snowLabel.textContent = snowEnabled ? 'Tuyết' : 'Tắt Tuyết';
+            showToast(snowEnabled ? '❄️ Đã bật tuyết rơi' : '✨ Đã tạm tắt tuyết rơi');
         });
 
-        // Gọi Ông Già Noel -> mở giao diện cuộc gọi Ông Noel
+        // Mở giao diện gọi Ông Noel
         btnSanta.addEventListener('click', () => {
-            startSantaCall();
+            toggleMusicPlayerPanel(false);
+            openSantaCall();
         });
 
         // Bật/tắt nhạc
-        btnMusic.addEventListener('click', () => {
+        btnMusic.addEventListener('click', toggleMusicPlayback);
+
+        // Nhấn nút Đổi bài để mở/đóng bảng trình phát nhạc nổi
+        btnNextSong.addEventListener('click', () => {
             ensureAudioCtx();
-            musicPlaying = !musicPlaying;
-            btnMusic.classList.toggle('active', musicPlaying);
-            musicLabel.textContent = musicPlaying ? 'Nhạc: Bật' : 'Nhạc: Tắt';
-            if (musicPlaying) {
-                startMusicLoop();
-                showToast('🎵 Đang phát Jingle Bells');
-            } else {
-                if (musicTimer) {
-                    clearTimeout(musicTimer);
-                    musicTimer = null;
-                }
-                showToast('🔇 Đã tạm tắt nhạc');
-            }
+            toggleMusicPlayerPanel();
         });
+
+        // Điều khiển các nút trên bảng trình phát nhạc nổi
+        if (btnPlayerClose) {
+            btnPlayerClose.addEventListener('click', () => toggleMusicPlayerPanel(false));
+        }
+        if (btnPlayerPrev) {
+            btnPlayerPrev.addEventListener('click', switchToPrevSong);
+        }
+        if (btnPlayerNext) {
+            btnPlayerNext.addEventListener('click', switchToNextSong);
+        }
+        if (btnPlayerPlay) {
+            btnPlayerPlay.addEventListener('click', toggleMusicPlayback);
+        }
+        if (musicVolumeSlider) {
+            musicVolumeSlider.addEventListener('input', (e) => {
+                ensureAudioCtx();
+                const val = Number(e.target.value);
+                musicVolume = Math.max(0, Math.min(1, val / 100));
+                bgAudio.volume = musicVolume;
+                updateVolumeSliderUI();
+            });
+        }
 
         // Sao chép lời chúc (tương thích iFrame bằng execCommand)
         btnCopyWish.addEventListener('click', () => {
@@ -3912,6 +4475,11 @@
         });
         document.addEventListener('visibilitychange', () => {
             isPageHidden = document.hidden;
+            if (isPageHidden) {
+                stopMusicPlayback();
+            } else if (musicPlaying && !isPortraitPhone && !santaCallActive) {
+                startMusicLoop();
+            }
         });
 
         // Khởi chạy toàn bộ khung cảnh sau khi trang tải xong
